@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instant Playlist Snapshot</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="app-header">
+        <h1>Instant Playlist Snapshot</h1>
+        <button id="logout-btn" class="btn btn-secondary hidden" type="button">Log out</button>
+      </header>
+
+      <div id="status-banner" class="banner hidden" role="alert"></div>
+
+      <!-- Page 1: Logged out -->
+      <section id="view-login" class="card">
+        <p class="intro">
+          Save your current top 20 Spotify tracks into a brand-new private playlist in one click.
+          Your listening data stays strictly in your temporary session and is never stored.
+        </p>
+        <a id="login-btn" class="btn btn-primary" href="/login">Log in with Spotify</a>
+      </section>
+
+      <!-- Page 2: Logged in (Top 20 tracks + Create playlist form) -->
+      <section id="view-tracks" class="card hidden">
+        <form id="playlist-form" class="playlist-form">
+          <div class="field">
+            <label for="playlist-name">Playlist name</label>
+            <input
+              id="playlist-name"
+              name="name"
+              type="text"
+              maxlength="100"
+              value="My Top Tracks"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="playlist-description">Description (optional)</label>
+            <input
+              id="playlist-description"
+              name="description"
+              type="text"
+              maxlength="300"
+              value="My current favorites."
+            />
+          </div>
+          <button id="create-btn" class="btn btn-primary" type="submit">Create playlist</button>
+        </form>
+
+        <div id="empty-state" class="empty-state hidden">
+          <p>
+            You do not have any top tracks yet. Keep listening on Spotify and check back once your
+            top tracks are ready.
+          </p>
+        </div>
+
+        <ol id="track-list" class="track-list" aria-label="Your current top 20 Spotify tracks"></ol>
+      </section>
+
+      <!-- Success screen -->
+      <section id="view-success" class="card hidden">
+        <h2>Playlist created</h2>
+        <p id="success-summary" class="intro"></p>
+        <div class="actions">
+          <a
+            id="open-playlist-link"
+            class="btn btn-primary"
+            href="https://open.spotify.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open in Spotify
+          </a>
+          <button id="make-another-btn" class="btn btn-secondary" type="button">Make another</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

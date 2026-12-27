@@ -1,0 +1,6 @@
+{
+  "name": "Mobile Kid — Home Launcher",
+  "description": "Launcher interattivo sicuro per bambini con Boombox 3D, avatar animato di Leo, assistente Moby, giochi arcade, Passaporto Globetrotter e controllo genitori.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

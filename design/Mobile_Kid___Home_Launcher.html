@@ -1,0 +1,1807 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Home Launcher</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7d3498edf72e3e84===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'slate-canvas': '#55697A',
+        'slate-canvas-top': '#667B8E',
+        'slate-canvas-bottom': '#4A5C6C',
+        'card-slate': '#304252',
+        'tile-slate': '#22303D',
+        'tile-slate-hover': '#2A3B4B',
+        'gold-frame': '#F59E0B',
+        'gold-bright': '#FCD34D',
+        'crimson-cta': '#E11D48',
+        'on-crimson-cta': '#FFFFFF',
+        'emerald-live': '#10B981',
+        'on-emerald-live': '#052E16',
+        'sky-action': '#38BDF8',
+        'on-sky-action': '#082F49',
+        'violet-creative': '#8B5CF6',
+        'on-violet-creative': '#0F0F0F',
+        'ink-dark': '#0F172A',
+        'ink-light': '#F8FAFC',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#4EDEA3',
+        'dark-on-tertiary': '#003824',
+        'dark-tertiary-container': '#007D55',
+        'dark-on-tertiary-container': '#BDFFDB',
+        'dark-error': '#FFB3B6',
+        'dark-on-error': '#68001A',
+        'dark-error-container': '#920028',
+        'dark-on-error-container': '#FFDADA',
+        'dark-background': '#001523',
+        'dark-on-background': '#D0E5F9',
+        'dark-surface': '#001523',
+        'dark-surface-dim': '#001523',
+        'dark-surface-bright': '#273B4B',
+        'dark-surface-container-lowest': '#00101C',
+        'dark-surface-container-low': '#071D2C',
+        'dark-surface-container': '#0C2130',
+        'dark-surface-container-high': '#182C3B',
+        'dark-surface-container-highest': '#233746',
+        'dark-on-surface': '#D0E5F9',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#D0E5F9',
+        'dark-inverse-on-surface': '#1E3242',
+        'dark-inverse-primary': '#0053DB',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        '2xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'footer-clearance': '144px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Nunito"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '800' }],
+        'label-md': ['12px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '800' }],
+        'label-sm': ['12px', { lineHeight: '12px', letterSpacing: '0.2px', fontWeight: '800' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+    [hidden] { display: none !important; }
+    .glass-pill {
+      border: 1.5px solid rgba(15, 23, 42, 0.55);
+      box-shadow:
+        0 2px 0 rgba(15, 23, 42, 0.45),
+        0 4px 8px rgba(9, 13, 22, 0.22),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.4);
+    }
+    .glass-pill-soft {
+      border: 1px solid rgba(15, 23, 42, 0.35);
+      box-shadow:
+        0 2px 0 rgba(15, 23, 42, 0.32),
+        0 3px 6px rgba(9, 13, 22, 0.18),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42);
+    }
+    .glass-card {
+      border: 2.5px solid #F59E0B;
+      box-shadow:
+        0 0 0 1.5px rgba(9, 13, 22, 0.9),
+        0 3px 0 rgba(120, 53, 15, 0.85),
+        0 8px 18px rgba(9, 13, 22, 0.52),
+        0 0 12px rgba(251, 191, 36, 0.22),
+        inset 0 1.5px 1px rgba(254, 240, 138, 0.85),
+        inset 0 -2px 2px rgba(120, 53, 15, 0.68),
+        inset 0 0 0 1.5px rgba(9, 13, 22, 0.65);
+    }
+    .glass-dock {
+      border: 2.5px solid #F59E0B;
+      box-shadow:
+        0 0 0 1.5px rgba(9, 13, 22, 0.9),
+        0 3px 0 rgba(120, 53, 15, 0.85),
+        0 8px 20px rgba(9, 13, 22, 0.55),
+        0 0 10px rgba(251, 191, 36, 0.22),
+        inset 0 1.5px 1px rgba(254, 240, 138, 0.85),
+        inset 0 -2px 2px rgba(120, 53, 15, 0.65),
+        inset 0 0 0 1.5px rgba(9, 13, 22, 0.62);
+    }
+    .engrave-3d-dark {
+      border: 1.5px solid rgba(245, 158, 11, 0.85);
+      box-shadow:
+        0 1px 0 rgba(254, 240, 138, 0.28),
+        0 3px 6px rgba(9, 13, 22, 0.5),
+        inset 0 2px 3px rgba(9, 13, 22, 0.78),
+        inset 0 -1px 1.5px rgba(254, 240, 138, 0.25),
+        inset 0 0 0 1px rgba(9, 13, 22, 0.62);
+    }
+    .dock-recess-groove {
+      border: 1.5px solid rgba(9, 13, 22, 0.9);
+      box-shadow:
+        0 1.5px 0 rgba(254, 240, 138, 0.3),
+        inset 0 3px 6px rgba(9, 13, 22, 0.78),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.16),
+        inset 0 0 0 1px rgba(15, 23, 42, 0.58);
+    }
+    .gold-contour-frame,
+    .gold-engraved-3d {
+      border: 2.5px solid #F59E0B;
+      box-shadow:
+        0 0 0 1.5px rgba(9, 13, 22, 0.9),
+        0 3px 0 rgba(120, 53, 15, 0.85),
+        0 8px 16px rgba(9, 13, 22, 0.5),
+        0 0 10px rgba(251, 191, 36, 0.22),
+        inset 0 1.5px 1px rgba(254, 240, 138, 0.82),
+        inset 0 -2px 2px rgba(9, 13, 22, 0.68),
+        inset 0 0 0 1.5px rgba(9, 13, 22, 0.62);
+    }
+    .active-carousel-tab {
+      background: rgba(48, 66, 82, 0.85);
+      border: 1px solid rgba(252, 211, 77, 0.85);
+      box-shadow:
+        0 0 8px rgba(245, 158, 11, 0.35),
+        inset 0 1px 1px rgba(254, 240, 138, 0.45),
+        inset 0 -1px 1px rgba(9, 13, 22, 0.55);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+    .animate-float-gentle {
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
+    @keyframes jukeboxSway3D {
+      0%, 100% { transform: perspective(400px) translateX(-3.5px) rotateY(-6deg) rotateZ(-4deg) translateY(0px) scale(1); }
+      25% { transform: perspective(400px) translateX(0px) rotateY(0deg) rotateZ(0deg) translateY(-2.5px) scale(1.03); }
+      50% { transform: perspective(400px) translateX(3.5px) rotateY(6deg) rotateZ(4deg) translateY(0px) scale(1); }
+      75% { transform: perspective(400px) translateX(0px) rotateY(0deg) rotateZ(0deg) translateY(-2px) scale(1.025); }
+    }
+    .animate-jukebox-sway {
+      animation: jukeboxSway3D 1.8s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    @keyframes boomboxWavePulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .animate-boombox-wave {
+      animation: boomboxWavePulse 1.4s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    @keyframes speakerConeVibrate {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      40% { transform: scale(1.12); opacity: 1; }
+      70% { transform: scale(0.98); opacity: 0.85; }
+    }
+    .boombox-cone {
+      animation: speakerConeVibrate 0.85s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center center;
+    }
+    @keyframes noteLoopLeft {
+      0% { transform: translate(18px, 22px) scale(0.45) rotate(-12deg); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 0.9; }
+      100% { transform: translate(-14px, -16px) scale(1.1) rotate(10deg); opacity: 0; }
+    }
+    @keyframes noteLoopUp {
+      0% { transform: translate(0px, 24px) scale(0.45) rotate(-8deg); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 0.9; }
+      100% { transform: translate(-4px, -18px) scale(1.12) rotate(12deg); opacity: 0; }
+    }
+    @keyframes noteLoopRight {
+      0% { transform: translate(-16px, 20px) scale(0.45) rotate(8deg); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 0.9; }
+      100% { transform: translate(14px, -16px) scale(1.1) rotate(-12deg); opacity: 0; }
+    }
+    .animate-note-loop-left {
+      animation: noteLoopLeft 2.1s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center center;
+    }
+    .animate-note-loop-up {
+      animation: noteLoopUp 2.3s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center center;
+    }
+    .animate-note-loop-right {
+      animation: noteLoopRight 2.0s ease-out infinite;
+      transform-box: fill-box;
+      transform-origin: center center;
+    }
+    @keyframes gliderFly {
+      0%, 100% {
+        transform: perspective(180px) rotateX(14deg) rotateY(-16deg) rotateZ(-10deg) translate(0px, 0px);
+      }
+      50% {
+        transform: perspective(180px) rotateX(20deg) rotateY(-8deg) rotateZ(-4deg) translate(3px, -3px);
+      }
+    }
+    .animate-glider-fly {
+      animation: gliderFly 2.8s ease-in-out infinite;
+    }
+    @keyframes mobyPop {
+      0% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.12) rotate(-4deg); }
+      60% { transform: scale(0.96) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+    .animate-moby-pop {
+      animation: mobyPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes shieldFlyIn {
+      0% { transform: translate(96px, -110px) scale(2.4) rotate(22deg); opacity: 0; }
+      20% { opacity: 1; }
+      75% { transform: translate(-2px, 2px) scale(1.18) rotate(-4deg); opacity: 1; }
+      100% { transform: translate(0px, 0px) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-shield-fly {
+      animation: shieldFlyIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes avatarFlightLR {
+      0% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+      22% { transform: translateX(-46px) translateY(-6px) rotate(-5deg); }
+      78% { transform: translateX(58px) translateY(-10px) rotate(7deg); }
+      100% { transform: translateX(0px) translateY(0px) rotate(0deg); }
+    }
+    .animate-avatar-flight {
+      animation: avatarFlightLR 1.15s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+    }
+    @keyframes bgParallaxRL {
+      0% { transform: scale(1.14) translateX(4%); }
+      50% { transform: scale(1.18) translateX(-8%); }
+      100% { transform: scale(1) translateX(0%); }
+    }
+    .animate-bg-parallax-rl {
+      animation: bgParallaxRL 1.15s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+    }
+    @keyframes windCloudsRL {
+      0% { transform: translateX(110px); opacity: 0; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
+      100% { transform: translateX(-160px); opacity: 0; }
+    }
+    .animate-wind-clouds-rl {
+      animation: windCloudsRL 1.15s linear forwards;
+    }
+    @keyframes schoolTargetPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(252, 211, 77, 0.7); }
+      50% { transform: scale(1.14); box-shadow: 0 0 18px 4px rgba(252, 211, 77, 0.85); }
+    }
+    .animate-school-target {
+      animation: schoolTargetPulse 0.5s ease-in-out infinite;
+    }
+    @keyframes confettiParticle {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      70% { opacity: 1; }
+      100% { transform: translate(var(--tx, 0px), var(--ty, -40px)) scale(1) rotate(var(--rot, 240deg)); opacity: 0; }
+    }
+    .confetti-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      animation: confettiParticle 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .gpu-layer {
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+    }
+    @keyframes supermanMergeSwoop {
+      0% { transform: translate3d(-48px, -44px, 0) scale(2.2) rotate(-28deg); opacity: 0; }
+      25% { opacity: 1; }
+      78% { transform: translate3d(2px, 2px, 0) scale(1.18) rotate(6deg); opacity: 1; }
+      100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .animate-superman-merge {
+      animation: supermanMergeSwoop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes mergeFlashRing {
+      0% { transform: translate3d(-50%, -50%, 0) scale(0.35); opacity: 0.95; }
+      100% { transform: translate3d(-50%, -50%, 0) scale(2.35); opacity: 0; }
+    }
+    .animate-merge-flash {
+      animation: mergeFlashRing 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes buttonExplodeOut {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+      28% { transform: translate3d(0, 0, 0) scale(1.24); opacity: 1; filter: brightness(1.4); }
+      100% { transform: translate3d(0, 0, 0) scale(0.35); opacity: 0; }
+    }
+    .animate-btn-explode {
+      animation: buttonExplodeOut 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes arcadeFlipHV {
+      0%, 10% {
+        transform: perspective(680px) rotateY(0deg) rotateX(0deg) scale(1);
+        filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.35));
+      }
+      24%, 34% {
+        transform: perspective(680px) rotateY(360deg) rotateX(0deg) scale(1.03);
+        filter: drop-shadow(0 8px 18px rgba(56, 189, 248, 0.55));
+      }
+      44% {
+        transform: perspective(680px) rotateY(360deg) rotateX(6deg) rotateZ(-1.5deg) scale(1.01);
+      }
+      58%, 68% {
+        transform: perspective(680px) rotateY(360deg) rotateX(360deg) scale(1.03);
+        filter: drop-shadow(0 8px 18px rgba(251, 191, 36, 0.65));
+      }
+      82% {
+        transform: perspective(680px) rotateY(360deg) rotateX(360deg) rotateZ(1.5deg) scale(1.01);
+      }
+      100% {
+        transform: perspective(680px) rotateY(360deg) rotateX(360deg) scale(1);
+        filter: drop-shadow(0 4px 10px rgba(245, 158, 11, 0.35));
+      }
+    }
+    @keyframes arcadeSheenSweep {
+      0%, 20% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      35% { opacity: 0.9; }
+      55%, 100% { transform: translateX(160%) skewX(-22deg); opacity: 0; }
+    }
+    @keyframes arcadeGlowPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 1.5px rgba(9, 13, 22, 0.9),
+          0 3px 0 rgba(120, 53, 15, 0.85),
+          0 0 14px rgba(245, 158, 11, 0.35),
+          inset 0 1.5px 2px rgba(254, 240, 138, 0.85);
+      }
+      50% {
+        box-shadow:
+          0 0 0 1.5px rgba(9, 13, 22, 0.9),
+          0 3px 0 rgba(120, 53, 15, 0.85),
+          0 0 22px rgba(56, 189, 248, 0.55),
+          inset 0 1.5px 3px rgba(255, 255, 255, 0.95);
+      }
+    }
+    .animate-arcade-flip-a {
+      animation: arcadeFlipHV 7.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .animate-arcade-flip-b {
+      animation: arcadeFlipHV 7.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) -3.7s infinite;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .animate-arcade-glow {
+      animation: arcadeGlowPulse 2.8s ease-in-out infinite;
+    }
+    .arcade-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(110deg, transparent 20%, rgba(254, 240, 138, 0.48) 46%, rgba(255, 255, 255, 0.72) 50%, rgba(56, 189, 248, 0.35) 55%, transparent 78%);
+      animation: arcadeSheenSweep 3.4s ease-in-out infinite;
+    }
+    @keyframes avatarCenterExpand {
+      0% { transform: scale(0.2) rotate(-12deg); opacity: 0; filter: brightness(1); }
+      35% { transform: scale(1.25) rotate(4deg); opacity: 1; filter: brightness(1.15); }
+      85% { transform: scale(2.45) rotate(-3deg); opacity: 1; filter: brightness(1.45) drop-shadow(0 0 28px rgba(252, 211, 77, 0.95)); }
+      100% { transform: scale(3.4) rotate(0deg); opacity: 0; filter: brightness(2); }
+    }
+    @keyframes launchShockwave {
+      0% { transform: scale(0.3); opacity: 0.95; border-width: 6px; }
+      100% { transform: scale(4.5); opacity: 0; border-width: 1px; }
+    }
+    @keyframes launchParticleBurst {
+      0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+      65% { opacity: 1; }
+      100% { transform: translate(var(--lx, 0px), var(--ly, 0px)) scale(1.15) rotate(var(--lrot, 200deg)); opacity: 0; }
+    }
+    @keyframes portalReveal {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-avatar-expand-explode {
+      animation: avatarCenterExpand 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-launch-shockwave {
+      animation: launchShockwave 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .animate-portal-reveal {
+      animation: portalReveal 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .launch-particle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      pointer-events: none;
+      animation: launchParticleBurst 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-gentle,
+      .animate-jukebox-sway,
+      .animate-boombox-wave,
+      .boombox-cone,
+      .animate-note-loop-left,
+      .animate-note-loop-up,
+      .animate-note-loop-right,
+      .animate-glider-fly,
+      .animate-moby-pop,
+      .animate-shield-fly,
+      .animate-avatar-flight,
+      .animate-bg-parallax-rl,
+      .animate-wind-clouds-rl,
+      .animate-school-target,
+      .animate-arcade-flip-a,
+      .animate-arcade-flip-b,
+      .animate-arcade-glow,
+      .arcade-sheen,
+      .animate-avatar-expand-explode,
+      .animate-launch-shockwave,
+      .animate-portal-reveal { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-canvas font-body text-ink-light antialiased m-0 p-0">
+  <main class="mx-auto min-h-screen w-full max-w-[390px] md:max-w-4xl bg-gradient-to-b from-slate-canvas-top via-slate-canvas to-slate-canvas-bottom pb-footer-clearance md:pb-gutter-xl px-gutter-sm pt-gutter-xs flex flex-col gap-gutter-sm">
+
+    <!-- Top Header Row -->
+    <header class="px-gutter-xs pt-gutter-xs flex items-center justify-between gap-gutter-xs">
+      <div class="flex items-center gap-gutter-xs min-w-0">
+        <button type="button" onclick="toggleDrawer()" aria-label="Apri menu" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="glass-pill-soft flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink-light text-ink-dark cursor-pointer transition-transform duration-state-change ease-state-change hover:scale-105 active:translate-y-0.5">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <div class="engrave-3d-dark rounded-full bg-tile-slate px-2 py-1 leading-none min-w-0 flex items-center gap-1">
+          <span class="font-display font-bold text-[10px] leading-none text-ink-light whitespace-nowrap">Ciao Leo,</span>
+          <span class="font-label font-bold text-[6px] leading-none text-dark-on-surface whitespace-nowrap">fascia 8+ anni</span>
+          <span class="material-symbols-outlined text-[11px] text-gold-bright shrink-0" aria-hidden="true">auto_awesome</span>
+        </div>
+      </div>
+
+      <!-- Language Switcher + Parent Lock -->
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <div class="engrave-3d-dark flex items-center gap-0.5 rounded-full bg-tile-slate p-0.5">
+          <button type="button" onclick="setLang(this)" class="lang-btn rounded-full bg-sky-action px-gutter-xs py-0.5 font-label text-label-sm text-on-sky-action cursor-pointer">
+            <span data-design-text-token="label-sm">IT</span>
+          </button>
+          <button type="button" onclick="setLang(this)" class="lang-btn rounded-full bg-ink-light px-gutter-xs py-0.5 font-label text-label-sm text-ink-dark cursor-pointer">
+            <span data-design-text-token="label-sm">DE</span>
+          </button>
+          <button type="button" onclick="setLang(this)" class="lang-btn rounded-full bg-ink-light px-gutter-xs py-0.5 font-label text-label-sm text-ink-dark cursor-pointer">
+            <span data-design-text-token="label-sm">FR</span>
+          </button>
+          <button type="button" onclick="setLang(this)" class="lang-btn rounded-full bg-ink-light px-gutter-xs py-0.5 font-label text-label-sm text-ink-dark cursor-pointer">
+            <span data-design-text-token="label-sm">EN</span>
+          </button>
+          <button type="button" onclick="setLang(this)" class="lang-btn rounded-full bg-ink-light px-gutter-xs py-0.5 font-label text-label-sm text-ink-dark cursor-pointer">
+            <span data-design-text-token="label-sm">ES</span>
+          </button>
+        </div>
+        <button type="button" aria-label="Controllo genitori" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="glass-pill-soft flex h-7 w-7 items-center justify-center rounded-full bg-crimson-cta text-on-crimson-cta cursor-pointer transition-transform duration-state-change ease-state-change hover:brightness-110 active:translate-y-0.5">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">lock</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Upper Section: Enlarged Borderless Boombox, Spotify Kids, Transport, Status Stack & Seamless Bottom-Left Apri Deck Tab -->
+    <section class="flex flex-col" aria-label="Jukebox 3D, Spotify Kids, Stato e Deck">
+      <div class="gold-engraved-3d relative z-10 rounded-2xl rounded-bl-none bg-card-slate/75 p-1.5 flex items-stretch justify-between gap-1">
+        <!-- Left: Enlarged 3D Graffiti Boombox in Transparent Borderless Container with Floating Notes & Speaker Cone Soundwaves -->
+        <div class="relative flex items-center justify-center shrink-0 w-[88px] bg-transparent border-0">
+          <button type="button" onclick="openBoomboxWidget()" aria-label="Apri Boombox Mini-Mixer" class="animate-jukebox-sway relative z-10 flex h-[84px] w-[84px] items-center justify-center bg-transparent border-0 p-0 cursor-pointer transition-transform duration-state-change hover:scale-105 active:scale-95">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCkK2BdsdbiP45zgTqPLdOd4sBlqr8P3xZNByOnfbVxtuGbeBysjZkF-ReeZ96Q2fdMRivTRbiVvY72vEw5J8g47eYEHdQCNR6pgLrwVHY7zoCiB3ifxJw7vNSJtZW6rrEen-6_h46pao74G1guFFc0Sh-AlM-V19QcpsaoVP_ixWr2UcueItJdAKGA3wWoAvCQf2z3Tm4tOx7HQ280XTbwE0R0rAqRqDNQr2UDp2h5O9fmIreGLLWy" alt="Boombox 3D graffiti" class="h-[84px] w-[84px] object-contain border-0" data-stitch-original-src="d01f56410acbe5e3===../../images/boombox_cutout.png">
+          </button>
+          <!-- Dynamic Vector Soundwaves on Speaker Cones + Floating Musical Notes -->
+          <svg viewBox="0 0 110 100" class="pointer-events-none absolute inset-0 z-20 h-full w-full overflow-visible" aria-hidden="true">
+            <!-- Outer Radiating Soundwaves -->
+            <g class="animate-boombox-wave">
+              <path d="M10,36 C2,45 2,57 10,66" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" opacity="0.9"></path>
+              <path d="M4,29 C-5,42 -5,60 4,73" fill="none" stroke="#FCD34D" stroke-width="1.6" stroke-linecap="round" opacity="0.75"></path>
+              <path d="M100,36 C108,45 108,57 100,66" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" opacity="0.9"></path>
+              <path d="M106,29 C115,42 115,60 106,73" fill="none" stroke="#10B981" stroke-width="1.6" stroke-linecap="round" opacity="0.75"></path>
+            </g>
+            <!-- Left Speaker Cone Dynamic Soundwave Rings -->
+            <g class="boombox-cone">
+              <circle cx="43" cy="61" r="11" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.85"></circle>
+              <circle cx="43" cy="61" r="15" fill="none" stroke="#FCD34D" stroke-width="1.2" opacity="0.65"></circle>
+            </g>
+            <!-- Right Speaker Cone Dynamic Soundwave Rings -->
+            <g class="boombox-cone">
+              <circle cx="80" cy="61" r="9" fill="none" stroke="#E11D48" stroke-width="1.6" stroke-dasharray="4 3" opacity="0.85"></circle>
+              <circle cx="80" cy="61" r="13" fill="none" stroke="#10B981" stroke-width="1.2" opacity="0.65"></circle>
+            </g>
+            <!-- Floating Musical Notes Bursting Out in Loop -->
+            <g class="animate-note-loop-left" transform="translate(8, 10)" style="animation-delay: 0s;">
+              <path d="M4,12 L4,2 L12,0 L12,10" fill="none" stroke="#FCD34D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="2.5" cy="12" r="2.2" fill="#FCD34D"></circle>
+              <circle cx="10.5" cy="10" r="2.2" fill="#FCD34D"></circle>
+            </g>
+            <g class="animate-note-loop-right" transform="translate(86, 12)" style="animation-delay: 0.55s;">
+              <path d="M3,11 L3,1 L9,3" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="2" cy="11" r="2.2" fill="#38BDF8"></circle>
+            </g>
+            <g class="animate-note-loop-up" transform="translate(49, 4)" style="animation-delay: 1.05s;">
+              <path d="M3,10 L3,1 L8,2.5" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="2" cy="10" r="2" fill="#E11D48"></circle>
+            </g>
+            <g class="animate-note-loop-left" transform="translate(14, 72)" style="animation-delay: 1.45s;">
+              <path d="M3,9 L3,1 L8,2.5" fill="none" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="2" cy="9" r="1.8" fill="#10B981"></circle>
+            </g>
+            <g class="animate-note-loop-right" transform="translate(82, 68)" style="animation-delay: 0.9s;">
+              <path d="M4,11 L4,2 L10,0 L10,9" fill="none" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+              <circle cx="2.5" cy="11" r="1.8" fill="#FCD34D"></circle>
+              <circle cx="8.5" cy="9" r="1.8" fill="#FCD34D"></circle>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Center: Spotify Player Card (Compact) -->
+        <div class="flex-1 min-w-0 self-center rounded-xl bg-tile-slate border border-emerald-live p-1.5 flex flex-col justify-between gap-1 shadow-md">
+          <div class="flex items-center justify-between gap-1">
+            <div class="flex items-center gap-1 min-w-0">
+              <span class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-live text-on-emerald-live">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">graphic_eq</span>
+              </span>
+              <span data-design-text-token="label-sm" class="font-display text-label-sm text-ink-light truncate">Spotify</span>
+            </div>
+            <button type="button" onclick="toggleAudioPlay()" id="spotify-connect-btn" class="rounded-full bg-emerald-live px-1.5 py-0 font-label text-label-sm text-on-emerald-live cursor-pointer shrink-0">
+              <span data-design-text-token="label-sm">Connetti</span>
+            </button>
+          </div>
+
+          <div class="rounded-DEFAULT bg-card-slate px-1.5 py-1 flex flex-col gap-0">
+            <div data-design-text-token="label-sm" class="font-title text-label-sm text-ink-light truncate">Super Moby Beat</div>
+            <div class="flex items-center justify-between gap-1">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-tertiary truncate">Pronto...</span>
+              <!-- Mini Equalizer -->
+              <div class="flex items-end gap-0.5 h-2.5 shrink-0" aria-hidden="true">
+                <span class="w-0.5 h-1.5 rounded-full bg-crimson-cta"></span>
+                <span class="w-0.5 h-2.5 rounded-full bg-gold-bright"></span>
+                <span class="w-0.5 h-1 rounded-full bg-emerald-live"></span>
+                <span class="w-0.5 h-2 rounded-full bg-sky-action"></span>
+                <span class="w-0.5 h-1.5 rounded-full bg-violet-creative"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress Slider Bar -->
+          <div class="rounded-full bg-ink-dark px-1.5 py-0.5 flex items-center justify-between gap-1">
+            <div class="flex items-center gap-0.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-crimson-cta border border-ink-light"></span>
+              <span class="h-1.5 w-1.5 rounded-full bg-gold-bright border border-ink-light"></span>
+            </div>
+            <div class="flex-1 h-1 rounded-full bg-card-slate overflow-hidden">
+              <div class="h-full w-2/3 rounded-full bg-gradient-to-r from-gold-bright to-sky-action"></div>
+            </div>
+            <span class="h-1.5 w-1.5 rounded-full bg-sky-action border border-ink-light"></span>
+          </div>
+        </div>
+
+        <!-- Vertical Transport Buttons -->
+        <div class="flex flex-col items-center justify-center gap-1 shrink-0">
+          <button type="button" aria-label="Traccia precedente" class="engrave-3d-dark flex h-6 w-6 items-center justify-center rounded-full bg-tile-slate text-ink-light cursor-pointer">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">skip_previous</span>
+          </button>
+          <button type="button" onclick="toggleAudioPlay()" aria-label="Riproduci o metti in pausa" class="glass-pill-soft flex h-7 w-7 items-center justify-center rounded-full bg-emerald-live text-on-emerald-live cursor-pointer">
+            <span id="play-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+          </button>
+          <button type="button" aria-label="Traccia successiva" class="engrave-3d-dark flex h-6 w-6 items-center justify-center rounded-full bg-tile-slate text-ink-light cursor-pointer">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">skip_next</span>
+          </button>
+        </div>
+
+        <!-- Right Status Stack (4 Compact, Smoothly Rounded Pills) -->
+        <div class="flex flex-col justify-center gap-1 self-center shrink-0 w-20">
+          <div class="glass-pill-soft rounded-full bg-ink-light text-ink-dark px-1.5 py-0.5 flex items-center justify-start text-left gap-1">
+            <span class="material-symbols-outlined text-[11px] text-dark-primary-container shrink-0" aria-hidden="true">face</span>
+            <span class="font-label font-extrabold text-[10px] leading-tight text-ink-dark">Leo</span>
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Attivo" class="ml-auto h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-live"></span>
+          </div>
+          <button type="button" class="glass-pill-soft rounded-full bg-sky-action text-on-sky-action px-1.5 py-0.5 flex items-center justify-start text-left gap-1 cursor-pointer">
+            <span class="material-symbols-outlined text-[11px] shrink-0" aria-hidden="true">info</span>
+            <span class="font-label font-extrabold text-[10px] leading-tight">Info</span>
+          </button>
+          <div class="glass-pill-soft rounded-full bg-gold-bright text-ink-dark px-1.5 py-0.5 flex items-center justify-start text-left gap-1">
+            <span class="material-symbols-outlined text-[11px] shrink-0" aria-hidden="true">schedule</span>
+            <span class="font-mono font-bold text-[10px] leading-tight tabular-nums text-ink-dark">42m</span>
+          </div>
+          <button type="button" onclick="openBoomboxWidget()" class="glass-pill-soft rounded-full bg-gold-frame text-ink-dark px-1.5 py-0.5 flex items-center justify-start text-left gap-1 cursor-pointer">
+            <span class="material-symbols-outlined text-[11px] shrink-0" aria-hidden="true">speaker</span>
+            <span class="font-label font-extrabold text-[10px] leading-tight">Boombox</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Seamless Bottom-Left Collapsible "Apri Deck" Drawer Tab Directly Below Boombox -->
+      <div class="relative z-20 self-start -mt-[6px] pt-[3px] min-w-[110px] rounded-b-2xl bg-tile-slate border-[2.5px] border-t-0 border-gold-frame shadow-[-1.5px_0_0_0_rgba(9,13,22,0.9),1.5px_0_0_0_rgba(9,13,22,0.9),0_1.5px_0_0_rgba(9,13,22,0.9),0_3px_0_0_rgba(120,53,15,0.85),0_8px_16px_rgba(9,13,22,0.5),inset_1.5px_0_0_rgba(9,13,22,0.62),inset_-1.5px_0_0_rgba(9,13,22,0.62),inset_0_-2px_2px_rgba(9,13,22,0.68)] overflow-hidden">
+        <button type="button" id="upper-deck-btn" aria-expanded="false" aria-controls="upper-deck-drawer" onclick="toggleUpperDeckDrawer()" class="w-full px-2 py-1 flex items-center justify-between gap-1 bg-tile-slate/90 hover:bg-tile-slate-hover cursor-pointer transition-colors duration-state-change">
+          <span class="flex items-center gap-1">
+            <span class="glass-pill flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-bright text-ink-dark">
+              <span class="material-symbols-outlined text-label-sm" aria-hidden="true">layers</span>
+            </span>
+            <span data-design-text-token="label-sm" class="font-display text-label-sm text-gold-bright whitespace-nowrap">Apri Deck</span>
+          </span>
+          <span id="upper-deck-chevron" class="material-symbols-outlined text-title-sm text-gold-bright transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- Collapsible Drawer Content (Hidden by Default) -->
+        <div id="upper-deck-drawer" class="hidden border-t border-gold-frame/50 bg-tile-slate px-1.5 py-1.5 flex flex-col gap-1">
+          <div class="grid grid-cols-2 gap-1">
+            <button type="button" onclick="openHeroFlight()" class="engrave-3d-dark rounded-DEFAULT bg-card-slate hover:bg-tile-slate-hover py-1 px-1.5 flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-label-sm text-gold-bright" aria-hidden="true">paragliding</span>
+              <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Volo 3D</span>
+            </button>
+            <button type="button" onclick="openHeroFlight()" class="engrave-3d-dark rounded-DEFAULT bg-card-slate hover:bg-tile-slate-hover py-1 px-1.5 flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-label-sm text-sky-action" aria-hidden="true">checkroom</span>
+              <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Skin</span>
+            </button>
+            <button type="button" onclick="toggleAudioPlay()" class="engrave-3d-dark rounded-DEFAULT bg-card-slate hover:bg-tile-slate-hover py-1 px-1.5 flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-label-sm text-emerald-live" aria-hidden="true">equalizer</span>
+              <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Bassi</span>
+            </button>
+            <button type="button" onclick="openBoomboxWidget()" class="engrave-3d-dark rounded-DEFAULT bg-card-slate hover:bg-tile-slate-hover py-1 px-1.5 flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-label-sm text-crimson-cta" aria-hidden="true">open_in_new</span>
+              <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Mixer</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Hero Focal Stage -->
+    <section class="flex flex-col -mt-1" aria-label="Palcoscenico Eroe di Leo">
+      <!-- Top Row: Small "Buon pomeriggio Leo" Aligned to Straight Edge (28px Corner Radius) + Raised Top-Right Shoulder -->
+      <div class="relative z-20 flex items-end justify-between gap-2">
+        <h2 class="font-display font-bold text-[10px] leading-none text-ink-light drop-shadow-[0_1px_2px_rgba(9,13,22,0.75)] pl-[28px] pr-1 pb-1.5 whitespace-nowrap">Buon pomeriggio Leo</h2>
+        <!-- Raised Top-Right Shoulder Following the Bottom Contour of the Upper Container -->
+        <div class="relative -mt-[10px] -mb-[7px] pb-[4px] w-auto shrink-0 rounded-t-2xl bg-card-slate border-[2.5px] border-b-0 border-gold-frame px-2 pt-1.5 flex items-center justify-center gap-2 shadow-[0_-1.5px_0_0_rgba(9,13,22,0.9),-1.5px_0_0_0_rgba(9,13,22,0.9),1.5px_0_0_0_rgba(9,13,22,0.9),inset_0_1.5px_1px_rgba(254,240,138,0.85),inset_1.5px_0_0_rgba(9,13,22,0.65),inset_-1.5px_0_0_rgba(9,13,22,0.65)]">
+        <button type="button" onclick="openHeroFlight()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="glass-pill group inline-flex items-center gap-1 rounded-full bg-gold-bright text-ink-dark pl-1.5 pr-2 py-1 cursor-pointer transition-transform duration-state-change ease-state-change hover:brightness-105 active:translate-y-0.5 overflow-visible shrink-0">
+          <span class="relative flex items-center justify-center -my-1.5 -ml-0.5 h-6 w-7 overflow-visible shrink-0">
+            <svg viewBox="0 0 64 44" class="animate-glider-fly relative z-10 h-6 w-7 overflow-visible drop-shadow-[0_3px_4px_rgba(9,13,22,0.55)] group-hover:scale-110 transition-transform" aria-hidden="true">
+              <defs>
+                <linearGradient id="glider-red-l" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FDA4AF"></stop>
+                  <stop offset="28%" stop-color="#EF4444"></stop>
+                  <stop offset="100%" stop-color="#991B1B"></stop>
+                </linearGradient>
+                <linearGradient id="glider-red-r" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F43F5E"></stop>
+                  <stop offset="45%" stop-color="#DC2626"></stop>
+                  <stop offset="100%" stop-color="#7F1D1D"></stop>
+                </linearGradient>
+                <linearGradient id="glider-gold-l" x1="15%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF9C3"></stop>
+                  <stop offset="35%" stop-color="#FACC15"></stop>
+                  <stop offset="100%" stop-color="#D97706"></stop>
+                </linearGradient>
+                <linearGradient id="glider-gold-r" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FDE047"></stop>
+                  <stop offset="50%" stop-color="#F59E0B"></stop>
+                  <stop offset="100%" stop-color="#B45309"></stop>
+                </linearGradient>
+                <linearGradient id="glider-metal" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#E2E8F0"></stop>
+                  <stop offset="50%" stop-color="#FFFFFF"></stop>
+                  <stop offset="100%" stop-color="#94A3B8"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Sculpted 3D Under-Wing Shadow -->
+              <polygon points="8,11 32,29 56,11 32,21" fill="rgba(9,13,22,0.55)"></polygon>
+              <!-- Left & Right Sculpted Outer Red Canopy Facets -->
+              <polygon points="4,8 32,26 32,16" fill="url(#glider-red-l)" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"></polygon>
+              <polygon points="60,8 32,26 32,16" fill="url(#glider-red-r)" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"></polygon>
+              <!-- Left & Right Sculpted Inner Sunny Yellow Canopy Facets -->
+              <polygon points="15,8 32,26 32,16" fill="url(#glider-gold-l)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"></polygon>
+              <polygon points="49,8 32,26 32,16" fill="url(#glider-gold-r)" stroke="#0F172A" stroke-width="1.4" stroke-linejoin="round"></polygon>
+              <!-- Dynamic Leading-Edge Specular Rim Highlights -->
+              <line x1="6" y1="8.5" x2="31" y2="24.5" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"></line>
+              <line x1="58" y1="8.5" x2="33" y2="24.5" stroke="rgba(254,240,138,0.65)" stroke-width="1.2" stroke-linecap="round"></line>
+              <!-- Sculpted Center Keel Spine & Nose Cone -->
+              <line x1="32" y1="15" x2="32" y2="27" stroke="url(#glider-metal)" stroke-width="2.4" stroke-linecap="round"></line>
+              <circle cx="32" cy="26" r="2.2" fill="#F8FAFC" stroke="#0F172A" stroke-width="1.2"></circle>
+              <!-- 3D Trapeze Control Bar -->
+              <polyline points="23,21 19,37 45,37 41,21" fill="none" stroke="#0F172A" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <polyline points="23,21 19,37 45,37 41,21" fill="none" stroke="url(#glider-metal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            </svg>
+          </span>
+          <span class="font-label font-extrabold text-[10px] leading-none whitespace-nowrap">Vai in volo</span>
+        </button>
+        <button type="button" onclick="toggleHeroDrawer(&#39;giochi&#39;)" class="glass-pill inline-flex items-center gap-1 rounded-full bg-emerald-live text-on-emerald-live px-2 py-1 cursor-pointer shrink-0 transition-transform duration-state-change ease-state-change hover:brightness-105 active:translate-y-0.5">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">sports_esports</span>
+          <span class="font-label font-extrabold text-[10px] leading-none whitespace-nowrap">Giochi</span>
+        </button>
+        <button type="button" aria-label="Personalizza avatar" class="glass-pill flex h-7 w-7 items-center justify-center rounded-full bg-dark-primary-container text-dark-on-primary-container cursor-pointer shrink-0 transition-transform duration-state-change ease-state-change hover:brightness-105 active:translate-y-0.5">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">checkroom</span>
+        </button>
+      </div>
+    </div>
+
+      <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card relative z-10 rounded-2xl rounded-tr-none bg-card-slate px-gutter-md pt-gutter-md pb-0 overflow-hidden flex flex-col gap-gutter-md">
+        <!-- High-Impact Hero Visual Stage -->
+        <div class="relative rounded-xl border-x-[2.5px] border-y-0 border-gold-frame overflow-hidden bg-tile-slate min-h-[276px] flex items-end justify-center shadow-[0_8px_16px_rgba(9,13,22,0.45)]">
+          <img id="hero-stage-bg" src="https://lh3.googleusercontent.com/aida/ALJJyrBdTOmjEMlyOejxyBXfAPfH7vDmb_1HyIm1ifiPw8Xv4UzzCcOi1W6lmLNFH98_5Bn1v0DBOgXK-4jjH76rSzqWMRw0LFOIOkT2kgB-3FgCt_V_OVIuXw_xzgl3VK2SHbqFJy9b0a4370Mv_S0cHD4g8Hx8PC96SyWdG6tA-ZBdgb7NxqII2kk7BW23E3Rel32aw2vOpBO1izzPtlVI-elU3F9t85onddgz8syfus5EzFHA7RaonFEfnv1E" alt="Sfondo metropolitana graffiti di Leo" class="absolute inset-0 h-full w-full object-cover will-change-transform" data-stitch-original-src="269cea3c960e5631===../../uploads/image_2-4efbd7.png">
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent opacity-70"></div>
+
+          <!-- Simulated Wind & Clouds Overlay (Right-to-Left Parallax During Flight) -->
+          <svg id="hero-wind-clouds" viewBox="0 0 360 260" class="pointer-events-none absolute inset-0 z-10 h-full w-full hidden" aria-hidden="true">
+            <!-- Fluffy Stylized Clouds -->
+            <g fill="#F8FAFC" opacity="0.88">
+              <path d="M230,52 C230,42 242,36 252,40 C258,30 274,30 280,40 C292,38 302,48 298,58 C306,62 304,74 292,74 L232,74 C222,74 220,58 230,52 Z"></path>
+              <path d="M60,82 C60,74 70,68 78,72 C84,64 98,64 102,72 C112,70 120,78 116,86 C122,90 120,98 110,98 L62,98 C54,98 52,86 60,82 Z" opacity="0.78"></path>
+              <path d="M280,148 C280,140 290,136 298,138 C304,130 316,130 322,138 C330,136 338,144 334,152 L282,152 C274,152 272,148 280,148 Z" opacity="0.72"></path>
+            </g>
+            <!-- Dynamic Wind Streaks -->
+            <g stroke="#38BDF8" stroke-linecap="round" fill="none" opacity="0.85">
+              <line x1="210" y1="68" x2="320" y2="68" stroke-width="3"></line>
+              <line x1="40" y1="118" x2="145" y2="118" stroke-width="2.5" stroke="#FEF08A"></line>
+              <line x1="170" y1="168" x2="305" y2="168" stroke-width="3"></line>
+              <line x1="80" y1="204" x2="195" y2="204" stroke-width="2" stroke="#F8FAFC"></line>
+            </g>
+          </svg>
+
+          <!-- Top-Right Stage Controls -->
+          <div class="absolute top-gutter-sm right-gutter-sm z-20 flex items-center gap-gutter-xs">
+            <button type="button" aria-label="Ingrandisci" class="glass-pill flex h-7 w-7 items-center justify-center rounded-full bg-gold-bright text-ink-dark cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            </button>
+            <button type="button" aria-label="Riduci" class="glass-pill flex h-7 w-7 items-center justify-center rounded-full bg-gold-bright text-ink-dark cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+            </button>
+            <button type="button" aria-label="Dettagli scena" class="glass-pill flex h-7 w-7 items-center justify-center rounded-full bg-sky-action text-on-sky-action cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">diamond</span>
+            </button>
+          </div>
+
+          <!-- Left Floating Effect Pills (Compact) -->
+          <div class="engrave-3d-dark !border-l-0 absolute left-0 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-1 rounded-r-xl bg-tile-slate p-1">
+            <button type="button" aria-label="Effetto musica" class="glass-pill flex h-6 w-6 items-center justify-center rounded-full bg-dark-primary-container text-dark-on-primary-container cursor-pointer">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">music_note</span>
+            </button>
+            <button type="button" aria-label="Effetto drago" class="glass-pill flex h-6 w-6 items-center justify-center rounded-full bg-crimson-cta text-on-crimson-cta cursor-pointer">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">local_fire_department</span>
+            </button>
+            <button type="button" aria-label="Effetto stelle" class="glass-pill flex h-6 w-6 items-center justify-center rounded-full bg-gold-bright text-ink-dark cursor-pointer">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">auto_awesome</span>
+            </button>
+          </div>
+
+          <!-- Right Floating Effect Pills (Compact) -->
+          <div class="engrave-3d-dark !border-r-0 absolute right-0 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-1 rounded-l-xl bg-tile-slate p-1">
+            <button type="button" aria-label="Reazione felice" class="glass-pill flex h-6 w-6 items-center justify-center rounded-full bg-crimson-cta text-on-crimson-cta cursor-pointer">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">sentiment_satisfied</span>
+            </button>
+            <button type="button" aria-label="Compagno gattino" class="glass-pill flex h-6 w-6 items-center justify-center rounded-full bg-gold-frame text-ink-dark cursor-pointer">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">pets</span>
+            </button>
+            <button type="button" aria-label="Effetto magia" class="glass-pill flex h-6 w-6 items-center justify-center rounded-full bg-violet-creative text-on-violet-creative cursor-pointer">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">auto_fix_high</span>
+            </button>
+          </div>
+
+          <!-- Central Character Focal Point: Leo + Superman-Style Shield -->
+          <div id="hero-avatar-wrap" class="relative z-10 flex items-end justify-center gap-gutter-sm px-gutter-lg pt-gutter-md will-change-transform">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjQM7q6wL83kM_FnSYWdYOGI5yyFdOLEQhmq7dI36Gv377fEthBMp62-_teJgzWqjIxVnyb7t-EH-RRhQ_YftsvgGgi8WhrRl6N7bcFbGnyQ7F2c3pT9C25NQ60OW_1Fn77p7SGY3KZJiQ7kRpJAw9buAgWNaCgP_VWzUgTpo9QJ1A9FGpfgNTy7gv-o4xhekoywVUPtqF0LYaoMMqHOBQ-MPMZTclwvAA2P6abboAFMoj4edwZ8uBRAWe" alt="Avatar 3D di Leo" class="animate-float-gentle h-52 w-auto object-contain drop-shadow-2xl" data-stitch-original-src="3d52848b79f12296===../../uploads/image_8-0acf39.png">
+            <!-- Superman-Style Diamond Crest (Flies In & Lands on Leo's Chest) -->
+            <svg id="superman-shield" viewBox="0 0 64 52" class="pointer-events-none absolute left-1/2 top-[43%] -translate-x-1/2 z-20 h-9 w-11 hidden drop-shadow-[0_3px_6px_rgba(9,13,22,0.8)]" aria-hidden="true">
+              <polygon points="14,4 50,4 60,18 32,48 4,18" fill="#FCD34D" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"></polygon>
+              <polygon points="17,8 47,8 55,19 32,43 9,19" fill="#E11D48" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"></polygon>
+              <path d="M25,14 L38,14 C41,14 42,18 38,20 L27,23 C23,24 24,29 28,29 L40,29 L38,34 L25,34 C20,34 19,29 23,27 L34,24 C37,23 36,19 32,19 L23,19 Z" fill="#FCD34D" stroke="#0F172A" stroke-width="1.2" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+        </div>
+
+      <!-- 4 Hero Mode & Score Pills -->
+      <div class="grid grid-cols-4 gap-gutter-xs">
+        <button type="button" class="glass-pill rounded-full bg-crimson-cta text-on-crimson-cta py-gutter-xs px-gutter-xs flex items-center justify-center gap-gutter-xs cursor-pointer">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">palette</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Pittore</span>
+        </button>
+        <button type="button" class="glass-pill rounded-full bg-dark-primary-container text-dark-on-primary-container py-gutter-xs px-gutter-xs flex items-center justify-center gap-gutter-xs cursor-pointer">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">psychology</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Genio</span>
+        </button>
+        <button type="button" class="glass-pill rounded-full bg-emerald-live text-on-emerald-live py-gutter-xs px-gutter-xs flex items-center justify-center gap-gutter-xs cursor-pointer">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">explore</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Esplora</span>
+        </button>
+        <div data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="glass-pill rounded-full bg-gold-bright text-ink-dark py-gutter-xs px-gutter-xs flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">emoji_events</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">150 pt</span>
+        </div>
+      </div>
+
+      <!-- Bottom-Anchored Collapsible Drawers (Canali approvati & Sala giochi) -->
+      <div class="-mx-gutter-md mt-0 border-t border-gold-frame/60 bg-tile-slate">
+        <!-- Collapsible Drawer Content: Canali approvati (Hidden by Default) -->
+        <div id="hero-drawer-canali" class="hidden border-b border-gold-frame/40 bg-card-slate/95 px-gutter-md py-gutter-sm">
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <a href="#rai-yoyo" class="engrave-3d-dark flex items-center gap-1 rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover px-gutter-xs py-1.5 no-underline">
+              <span class="material-symbols-outlined text-title-sm text-sky-action shrink-0" aria-hidden="true">play_circle</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Rai Yoyo</span>
+            </a>
+            <a href="#focus-junior" class="engrave-3d-dark flex items-center gap-1 rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover px-gutter-xs py-1.5 no-underline">
+              <span class="material-symbols-outlined text-title-sm text-emerald-live shrink-0" aria-hidden="true">science</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Focus Kid</span>
+            </a>
+            <a href="#scienza-kid" class="engrave-3d-dark flex items-center gap-1 rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover px-gutter-xs py-1.5 no-underline">
+              <span class="material-symbols-outlined text-title-sm text-gold-bright shrink-0" aria-hidden="true">rocket_launch</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Spazio TV</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Collapsible Drawer Content: Sala giochi (Hidden by Default) -->
+        <div id="hero-drawer-giochi" class="hidden border-b border-gold-frame/40 bg-card-slate/95 px-gutter-md py-gutter-sm">
+          <div class="grid grid-cols-3 gap-gutter-xs">
+            <a href="#park-skate-arcade" class="engrave-3d-dark flex items-center gap-1 rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover px-gutter-xs py-1.5 no-underline">
+              <span class="material-symbols-outlined text-title-sm text-gold-bright shrink-0" aria-hidden="true">skateboarding</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Park Skate</span>
+            </a>
+            <a href="#mobile-kid-arcade" class="engrave-3d-dark flex items-center gap-1 rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover px-gutter-xs py-1.5 no-underline">
+              <span class="material-symbols-outlined text-title-sm text-sky-action shrink-0" aria-hidden="true">stadia_controller</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Arcade</span>
+            </a>
+            <a href="#pixel-art" class="engrave-3d-dark flex items-center gap-1 rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover px-gutter-xs py-1.5 no-underline">
+              <span class="material-symbols-outlined text-title-sm text-crimson-cta shrink-0" aria-hidden="true">brush</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Pixel Art</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom-Anchored Drawer Handle Tabs -->
+        <div class="grid grid-cols-2 divide-x divide-gold-frame/40">
+          <button type="button" id="drawer-btn-canali" aria-expanded="false" aria-controls="hero-drawer-canali" onclick="toggleHeroDrawer(&#39;canali&#39;)" class="bg-tile-slate hover:bg-tile-slate-hover py-gutter-sm px-gutter-sm flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors duration-state-change">
+            <span class="h-0.5 w-7 rounded-full bg-gold-frame/75" aria-hidden="true"></span>
+            <span class="flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-sky-action" aria-hidden="true">smart_display</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light">Canali approvati</span>
+              <span id="drawer-chevron-canali" class="material-symbols-outlined text-title-sm text-dark-on-surface transition-transform duration-state-change" aria-hidden="true">expand_less</span>
+            </span>
+          </button>
+          <button type="button" id="drawer-btn-giochi" aria-expanded="false" aria-controls="hero-drawer-giochi" onclick="toggleHeroDrawer(&#39;giochi&#39;)" class="bg-tile-slate hover:bg-tile-slate-hover py-gutter-sm px-gutter-sm flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors duration-state-change">
+            <span class="h-0.5 w-7 rounded-full bg-gold-frame/75" aria-hidden="true"></span>
+            <span class="flex items-center justify-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-title-md text-gold-bright" aria-hidden="true">sports_esports</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light">Sala giochi</span>
+              <span id="drawer-chevron-giochi" class="material-symbols-outlined text-title-sm text-dark-on-surface transition-transform duration-state-change" aria-hidden="true">expand_less</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div></section>
+
+    <!-- Moby AI Assistant Bar -->
+    <section data-component-id="card-action" data-component-type="card" data-component-variant="action" class="glass-card rounded-xl bg-card-slate p-gutter-sm flex flex-col gap-gutter-sm" aria-label="Area Assistente Moby">
+      <div class="flex items-center justify-between rounded-full bg-ink-light px-gutter-md py-gutter-xs border-2 border-ink-dark">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-dark-primary-container" aria-hidden="true">smart_toy</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-dark">AREA ASSISTENTE</span>
+          <span class="rounded-full bg-gold-bright px-gutter-sm py-gutter-xs font-display text-label-sm text-ink-dark" data-design-text-token="label-sm">MOBI</span>
+        </div>
+        <button type="button" aria-label="Microfono Moby" class="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-live text-on-emerald-live cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">mic</span>
+        </button>
+      </div>
+
+      <div id="moby-stage-card" class="relative rounded-lg gold-engraved-3d overflow-hidden min-h-[96px] py-1 flex items-center justify-between px-gutter-md">
+        <!-- Seamless 2x-wide GPU-composited background track for ultra-smooth right-to-left motion -->
+        <div id="moby-bg-track" class="pointer-events-none absolute inset-y-0 left-0 w-[200%] flex gpu-layer" aria-hidden="true">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYs8hewZAdRoEyuOBw7aNTJzOXHanJJ8BwNNTe7HgQcuxerfZ7IKPMHUrlE2TQtIoR2FCXjdUib3ZpPMrT_WcscGDkVkQ5b3RAZRfp_v8seO7PHzCrmdZ2T5Is8dAqhAJxwPWnkmLLv8HQvDc5bBQ7mEvVb0z-LOApCxyIqjgYTT2LC8nSLB2Awz2_RDaE-PcDtaPZhEbh4Jwx7HpZ0ACkXGaBawEchz7EocA1c5bNUQXX_zbAUWAdp3mf" alt="Città futuristica di Moby" class="h-full w-1/2 object-cover shrink-0" data-stitch-original-src="e8a21abcbe607832===../../uploads/image_3-0cc811.png">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYs8hewZAdRoEyuOBw7aNTJzOXHanJJ8BwNNTe7HgQcuxerfZ7IKPMHUrlE2TQtIoR2FCXjdUib3ZpPMrT_WcscGDkVkQ5b3RAZRfp_v8seO7PHzCrmdZ2T5Is8dAqhAJxwPWnkmLLv8HQvDc5bBQ7mEvVb0z-LOApCxyIqjgYTT2LC8nSLB2Awz2_RDaE-PcDtaPZhEbh4Jwx7HpZ0ACkXGaBawEchz7EocA1c5bNUQXX_zbAUWAdp3mf" alt class="h-full w-1/2 object-cover shrink-0 scale-x-[-1]" data-stitch-original-src="e8a21abcbe607832===../../uploads/image_3-0cc811.png">
+        </div>
+        <div class="pointer-events-none absolute inset-0 bg-dark-surface opacity-45"></div>
+
+        <!-- High-speed wind streaks (visible during flight, scrolling right-to-left) -->
+        <svg id="moby-wind-streaks" viewBox="0 0 340 96" class="pointer-events-none absolute inset-0 z-10 h-full w-full hidden gpu-layer" aria-hidden="true">
+          <g stroke-linecap="round" fill="none">
+            <line x1="220" y1="20" x2="325" y2="20" stroke="#38BDF8" stroke-width="2.5" opacity="0.85"></line>
+            <line x1="65" y1="36" x2="170" y2="36" stroke="#FCD34D" stroke-width="2" opacity="0.8"></line>
+            <line x1="150" y1="58" x2="285" y2="58" stroke="#F8FAFC" stroke-width="2.5" opacity="0.7"></line>
+            <line x1="25" y1="76" x2="135" y2="76" stroke="#38BDF8" stroke-width="2" opacity="0.75"></line>
+          </g>
+        </svg>
+
+        <button type="button" id="moby-icon-btn" onclick="triggerMobyBounce(this); openMobyModal();" aria-label="Attiva Assistente Moby" class="relative z-20 flex flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-0.5 cursor-pointer transition-transform duration-state-change hover:scale-105 active:scale-95 overflow-visible">
+          <div id="moby-flyer" class="relative flex items-center justify-center h-[60px] w-[60px] gpu-layer overflow-visible">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDC3gbYk_bAdtC4GSdQLqdgYa4B-qWXmyFfWeKaBB5nplb7Vk3CBesPmXTJHH9Gq9CmV0G8U_fqmBe7E3nc5yhYybdNkotB7NqZF1ycslxqrA4aNR8OjEFtWK0NWOsIL5fThS9CLF_p3Bs1uKexoGGKxlRzsrp-yAhFeEB7tZksqGwjb0tmlmqzWFi04wn-f7U_b4yLRgMRbBVcGc4SeMtSjq5wgHoDkorbRmoZleH4Pp6YlmfIHS8Wc8OO" alt="Assistente Moby" class="h-[60px] w-[60px] object-contain drop-shadow-lg" data-stitch-original-src="5150622e6719b343===../../uploads/image_5-16b1aa.png">
+            <!-- Superman Diamond Crest that swoops in & merges with Mobi -->
+            <svg id="moby-superman-crest" viewBox="0 0 64 52" class="pointer-events-none absolute left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 z-30 h-7 w-8 hidden gpu-layer drop-shadow-[0_2px_6px_rgba(9,13,22,0.85)]" aria-hidden="true">
+              <polygon points="14,4 50,4 60,18 32,48 4,18" fill="#FCD34D" stroke="#0F172A" stroke-width="3" stroke-linejoin="round"></polygon>
+              <polygon points="17,8 47,8 55,19 32,43 9,19" fill="#E11D48" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"></polygon>
+              <path d="M25,14 L38,14 C41,14 42,18 38,20 L27,23 C23,24 24,29 28,29 L40,29 L38,34 L25,34 C20,34 19,29 23,27 L34,24 C37,23 36,19 32,19 L23,19 Z" fill="#FCD34D" stroke="#0F172A" stroke-width="1.2" stroke-linejoin="round"></path>
+            </svg>
+            <!-- Golden Fusion Shockwave Ring on Merge -->
+            <span id="moby-merge-flash" class="pointer-events-none absolute left-1/2 top-1/2 h-14 w-14 rounded-full border-[3px] border-gold-bright shadow-[0_0_16px_rgba(252,211,77,0.9)] hidden gpu-layer" aria-hidden="true"></span>
+          </div>
+          <span id="moby-click-badge" class="rounded-full bg-ink-light border-2 border-ink-dark px-gutter-sm py-0.5 font-display text-label-sm leading-none text-ink-dark" data-design-text-token="label-sm">Clicca qui</span>
+        </button>
+
+        <button type="button" id="attiva-moby-btn" onclick="openMobyModal()" class="relative z-10 glass-pill gpu-layer inline-flex items-center justify-center gap-gutter-xs rounded-full bg-ink-light text-ink-dark px-gutter-md py-gutter-xs cursor-pointer transition-all duration-state-change hover:brightness-95 overflow-visible">
+          <span id="attiva-moby-icon" class="material-symbols-outlined text-title-md text-gold-frame" aria-hidden="true">menu_book</span>
+          <span id="attiva-moby-label" data-design-text-token="label-sm" class="font-display text-label-sm text-ink-dark">Attiva Moby</span>
+          <span id="moby-confetti-layer" class="pointer-events-none absolute inset-0 overflow-visible" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <!-- Expandable Moby Assistant Section (Opens After School Icon Confetti Contact) -->
+      <div id="moby-assistant-panel" class="hidden engrave-3d-dark rounded-lg bg-tile-slate p-gutter-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gold-bright text-ink-dark">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">school</span>
+            </span>
+            <span data-design-text-token="title-sm" class="font-display text-title-sm text-gold-bright truncate">Moby Scuola &amp; Aiuto</span>
+          </div>
+          <button type="button" onclick="closeMobyAssistant()" aria-label="Chiudi Assistente Moby" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-card-slate text-ink-light hover:bg-tile-slate-hover cursor-pointer">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <p id="moby-assistant-reply" class="font-body text-body-sm text-dark-on-surface leading-snug m-0">
+          Ciao Leo! Super Moby pronto per i compiti, storie spaziali o quiz veloci. Cosa esploriamo oggi?
+        </p>
+
+        <div class="grid grid-cols-2 gap-gutter-xs">
+          <button type="button" onclick="selectMobyPrompt(&#39;compiti&#39;)" class="glass-pill rounded-full bg-dark-primary-container text-dark-on-primary-container py-1 px-2 flex items-center justify-center gap-1 cursor-pointer">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">calculate</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Aiuto Compiti</span>
+          </button>
+          <button type="button" onclick="selectMobyPrompt(&#39;storia&#39;)" class="glass-pill rounded-full bg-emerald-live text-on-emerald-live py-1 px-2 flex items-center justify-center gap-1 cursor-pointer">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">auto_stories</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Racconta Storia</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Giochi in evidenza -->
+    <section class="flex flex-col gap-gutter-sm" aria-label="Giochi in evidenza">
+      <div class="flex items-center justify-between px-gutter-xs">
+        <h2 data-design-text-token="title-md" class="engrave-3d-dark inline-flex items-center gap-gutter-xs rounded-full bg-tile-slate px-gutter-sm py-0.5 font-display text-title-md text-gold-bright">
+          <span>Giochi in evidenza</span>
+          <span class="material-symbols-outlined text-title-md text-gold-bright" aria-hidden="true">auto_awesome</span>
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <a href="https://park-skate-arcade.ai.studio/" target="_blank" rel="noopener noreferrer" onclick="openGamePortal(event, this.href, &#39;Park Skate Arcade&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card rounded-xl bg-tile-slate p-gutter-sm flex flex-col gap-gutter-sm no-underline hover:bg-tile-slate-hover transition-transform duration-state-change hover:-translate-y-0.5 active:translate-y-0">
+          <div class="relative aspect-square w-full overflow-hidden rounded-xl gold-engraved-3d animate-arcade-glow bg-[#0B101B]">
+            <div class="h-full w-full animate-arcade-flip-a">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDKJkze7R_cquaQ9MV5RfwhurJPaG4-i9Tj5H7XKY41FmHWiKl7o_A-x__Fy67erEe7CX8d0IYjAxlVl7XiE15mpT95mxFfor3WYGO1KjpzxBRJBzopcUqsmSWzIU232jCdAIGh34ufvsgc-BEAGYNBKpkXMJcpCbBdVVlpnM2sVf6WSrDWAxYExtiU0yEfqY4v82TAWs8dN4yfZ1GROVR8LpFUyrdqRCR72IJo8dYq_cR_uxKUUaKVia0" alt="Park Skate Arcade — Logo 3D Luxury" class="h-full w-full object-cover scale-[1.12]" data-stitch-original-src="9a8f635df64d7cd4===../../uploads/whatsapp_image_2026_12_24_at_20_36_04_44-1fbba5.jpg">
+            </div>
+            <span class="arcade-sheen" aria-hidden="true"></span>
+            <span class="absolute top-gutter-xs right-gutter-xs inline-flex items-center gap-gutter-xs rounded-full bg-gold-bright text-ink-dark px-gutter-sm py-gutter-xs font-label text-label-sm shadow-md">
+              <span class="material-symbols-outlined text-label-sm animate-pulse" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-sm">PLAY</span>
+            </span>
+          </div>
+          <span data-design-text-token="title-sm" class="font-display text-title-sm text-gold-bright text-center">Park Skate Arcade</span>
+        </a>
+
+        <a href="https://webnerdgb74-prog.github.io/flipper-arcade/" target="_blank" rel="noopener noreferrer" onclick="openGamePortal(event, this.href, &#39;Arcade Flipper&#39;)" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="glass-card rounded-xl bg-tile-slate p-gutter-sm flex flex-col gap-gutter-sm no-underline hover:bg-tile-slate-hover transition-transform duration-state-change hover:-translate-y-0.5 active:translate-y-0">
+          <div class="relative aspect-square w-full overflow-hidden rounded-xl gold-engraved-3d animate-arcade-glow bg-[#161922]">
+            <div class="h-full w-full animate-arcade-flip-b p-1">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAk6xrRrk_Up2NGvBkHt71KyRDXf1Cz5uG_4Ik4s1i_tceHZGYMuQ4GpfRZZsjpf6HdQZ3WKVMzQMgZTD5VnzGJiCXSXTkNXr09Kz0WAns3yHI86_AwkrxsqJH7agtyCscYjg6TYr6PFwQhSqBX1S8jDJVkxso7Rolp2Y7QU1EhwG7X13Hq0V6rGS8F3GWlaAIofBAzjuzj6iHpJ2Cnkme5YgllNFjoUZ2GHF_-o7BdcQkotm3AFbb6KlSB" alt="Arcade Flipper — Logo 3D Luxury" class="h-full w-full object-contain rounded-lg" data-stitch-original-src="d89517417d0d3b65===../../uploads/logo_quadrato_07542b-f0c271.png">
+            </div>
+            <span class="arcade-sheen" style="animation-delay: -1.7s;" aria-hidden="true"></span>
+            <span class="absolute top-gutter-xs right-gutter-xs inline-flex items-center gap-gutter-xs rounded-full bg-sky-action text-on-sky-action px-gutter-sm py-gutter-xs font-label text-label-sm shadow-md">
+              <span class="material-symbols-outlined text-label-sm animate-pulse" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-sm">PLAY</span>
+            </span>
+          </div>
+          <span data-design-text-token="title-sm" class="font-display text-title-sm text-sky-action text-center">Arcade Flipper</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Il Tuo Mondo -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl bg-card-slate p-gutter-md flex flex-col gap-gutter-sm" aria-label="Il Tuo Mondo">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-display text-title-md text-ink-light">Il Tuo Mondo</h2>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" class="glass-pill inline-flex items-center gap-gutter-xs rounded-full bg-ink-light px-gutter-sm py-gutter-xs font-label text-label-sm text-ink-dark cursor-pointer">
+            <span class="material-symbols-outlined text-label-sm text-dark-primary-container" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-sm">Fissa</span>
+          </button>
+          <span class="glass-pill inline-flex items-center gap-gutter-xs rounded-full bg-crimson-cta px-gutter-sm py-gutter-xs font-label text-label-sm text-on-crimson-cta">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">push_pin</span>
+            <span data-design-text-token="label-sm">3 fissate</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="engrave-3d-dark flex items-center gap-gutter-xs rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover py-1 px-1.5 cursor-pointer">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-crimson-cta text-on-crimson-cta">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">palette</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Disegno</span>
+        </button>
+
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="engrave-3d-dark flex items-center gap-gutter-xs rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover py-1 px-1.5 cursor-pointer">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-gold-bright text-ink-dark">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Quaderno</span>
+        </button>
+
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="engrave-3d-dark flex items-center gap-gutter-xs rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover py-1 px-1.5 cursor-pointer">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-violet-creative text-on-violet-creative">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">gif_box</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">GIF</span>
+        </button>
+
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="engrave-3d-dark flex items-center gap-gutter-xs rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover py-1 px-1.5 cursor-pointer">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-emerald-live text-on-emerald-live">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">edit_note</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Diario</span>
+        </button>
+
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="engrave-3d-dark flex items-center gap-gutter-xs rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover py-1 px-1.5 cursor-pointer">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-sky-action text-on-sky-action">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">music_note</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Musica</span>
+        </button>
+
+        <button type="button" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="engrave-3d-dark flex items-center gap-gutter-xs rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover py-1 px-1.5 cursor-pointer">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-dark-primary-container text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">dialpad</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Tastiera</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Siti Approvati -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl bg-card-slate p-gutter-md flex flex-col gap-gutter-sm" aria-label="Siti Approvati">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-display text-title-md text-ink-light">Siti Approvati</h2>
+        <span class="glass-pill inline-flex items-center gap-gutter-xs rounded-full bg-ink-light px-gutter-sm py-gutter-xs font-label text-label-sm text-on-emerald-live">
+          <span class="h-2 w-2 rounded-full bg-emerald-live" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">3 Verificati</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <a href="../web-portal/WebPortal.html?app=wikipedia" class="engrave-3d-dark flex items-center gap-gutter-xs rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover py-1 px-1.5 no-underline">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-sky-action text-on-sky-action">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">public</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Wikipedia</span>
+        </a>
+
+        <a href="../web-portal/WebPortal.html?app=natgeo" class="engrave-3d-dark flex items-center gap-gutter-xs rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover py-1 px-1.5 no-underline">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-gold-bright text-ink-dark">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">explore</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">NatGeo</span>
+        </a>
+
+        <a href="../web-portal/WebPortal.html?app=scratch" class="engrave-3d-dark flex items-center gap-gutter-xs rounded-DEFAULT bg-tile-slate hover:bg-tile-slate-hover py-1 px-1.5 no-underline">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-crimson-cta text-on-crimson-cta">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">code</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light truncate">Scratch</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Passaporto Globetrotter -->
+    <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="glass-card rounded-xl bg-card-slate p-gutter-md flex flex-col gap-gutter-sm" aria-label="Passaporto Globetrotter">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <button type="button" onclick="togglePassport()" class="flex items-center gap-gutter-xs min-w-0 flex-1 text-left cursor-pointer">
+          <h2 data-design-text-token="title-md" class="font-display text-title-md text-ink-light truncate">Passaporto Globetrotter</h2>
+          <span id="passport-chevron" class="material-symbols-outlined text-headline-sm text-dark-on-surface transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+        </button>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="glass-pill inline-flex items-center gap-gutter-xs rounded-full bg-gold-bright text-ink-dark px-gutter-sm py-gutter-xs font-mono text-mono-sm tabular-nums">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">approval</span>
+            <span data-design-text-token="mono-sm">1 / 10</span>
+          </span>
+          <button type="button" class="glass-pill inline-flex items-center gap-gutter-xs rounded-full bg-emerald-live text-on-emerald-live px-gutter-sm py-gutter-xs font-label text-label-sm cursor-pointer">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">send</span>
+            <span data-design-text-token="label-sm">Esporta</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="passport-grid" class="hidden grid grid-cols-5 gap-gutter-xs pt-gutter-xs">
+        <div class="engrave-3d-dark rounded-DEFAULT bg-tile-slate p-gutter-xs flex flex-col items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-headline-sm text-gold-bright" aria-hidden="true">account_balance</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-light">Egitto</span>
+        </div>
+        <div class="engrave-3d-dark rounded-DEFAULT bg-tile-slate p-gutter-xs flex flex-col items-center gap-gutter-xs opacity-75">
+          <span class="material-symbols-outlined text-headline-sm text-dark-on-surface" aria-hidden="true">local_pizza</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Italia</span>
+        </div>
+        <div class="engrave-3d-dark rounded-DEFAULT bg-tile-slate p-gutter-xs flex flex-col items-center gap-gutter-xs opacity-75">
+          <span class="material-symbols-outlined text-headline-sm text-dark-on-surface" aria-hidden="true">temple_buddhist</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Giappone</span>
+        </div>
+        <div class="engrave-3d-dark rounded-DEFAULT bg-tile-slate p-gutter-xs flex flex-col items-center gap-gutter-xs opacity-75">
+          <span class="material-symbols-outlined text-headline-sm text-dark-on-surface" aria-hidden="true">forest</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Amazzonia</span>
+        </div>
+        <div class="engrave-3d-dark rounded-DEFAULT bg-tile-slate p-gutter-xs flex flex-col items-center gap-gutter-xs opacity-75">
+          <span class="material-symbols-outlined text-headline-sm text-dark-on-surface" aria-hidden="true">rocket_launch</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Spazio</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desktop/Tablet Inline Call Mom & Dad Action (Hidden on Mobile where Fixed Footer is Active) -->
+    <section class="hidden md:flex items-center justify-between gap-gutter-md glass-card rounded-xl bg-card-slate p-gutter-md" aria-label="Menu rapido desktop">
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="title-md" class="font-display text-title-md text-ink-light">Azioni rapide</span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface">Il footer persistente è attivo esclusivamente su dispositivi mobili.</span>
+      </div>
+      <a href="#chiama-mamma-papa" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="glass-pill inline-flex items-center justify-center gap-gutter-sm rounded-full bg-crimson-cta text-on-crimson-cta px-gutter-xl py-gutter-sm no-underline cursor-pointer">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">call</span>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm">Chiama Mamma o Papà</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Mobile-Only Persistent Fixed Footer: Quick Dock + Call Mom & Dad CTA -->
+  <footer class="md:hidden fixed bottom-0 left-1/2 -translate-x-1/2 z-40 w-full max-w-[390px] px-gutter-sm pb-gutter-sm pt-gutter-sm bg-gradient-to-t from-slate-canvas-bottom via-slate-canvas-bottom to-transparent" aria-label="Menu rapido permanente mobile">
+    <div class="relative pb-gutter-lg">
+      <!-- Floating Glass Dock with Recessed Tab Groove -->
+      <nav class="glass-dock relative rounded-t-2xl rounded-b-xl bg-card-slate px-gutter-xs pt-gutter-xs pb-gutter-xl" aria-label="Navigazione principale">
+        <!-- Recessed Etched-In Tab Groove -->
+        <div id="dock-carousel" class="dock-recess-groove rounded-xl bg-tile-slate px-1 py-gutter-xs flex items-center justify-between gap-0 overflow-visible">
+          <!-- Left Interactive Cat Trigger (Flanks Active Section, Closed by Default) -->
+          <button id="dock-cat-trigger" type="button" onclick="toggleDockMascot(this)" aria-expanded="false" aria-label="Mostra gattino nel dock" class="engrave-3d-dark relative flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-card-slate text-gold-bright cursor-pointer transition-transform duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">pets</span>
+            <span class="dock-mascot pointer-events-none absolute bottom-0 left-0 flex h-8 w-8 items-center justify-center rounded-full border border-gold-bright bg-card-slate shadow-lg opacity-0 scale-0 translate-y-2 transition-transform,opacity duration-surface-enter ease-surface-enter" aria-hidden="true">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDSnDbiFuoFEJsb28qO3IpKqgYTlRFXe9xd5HMfBotg0AI9qAEkDuyyvqlVREQD0ADN4HPUv9Mkg4gZFfw3daEUezSFxJSA55_9O0O1gpcj3JuUzYcqCDhzcZxtmmFd8dL8SCQXiUjE_loyTKE3oBxGbZS25MfoZBS6AIh3PJBY1_qChWS-EbXB8f3ALq62rQfuveVwY3CVQhNZwOWm6VXdwkwn9sPUKV23MaZsZBeFagHUl3FF_GEiX_Mn" alt class="h-full w-full rounded-full object-cover" data-stitch-original-src="9e0adf92c636b723===../../uploads/image_7-c11992.png">
+            </span>
+          </button>
+
+          <button type="button" data-carousel-tab="true" onclick="setActiveCarouselTab(this)" class="active-carousel-tab flex flex-col items-center gap-0.5 min-w-0 rounded-lg px-0.5 py-0.5 cursor-pointer">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-dark-primary-container border border-ink-dark text-dark-on-primary-container">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">sports_esports</span>
+            </span>
+            <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Giochi</span>
+          </button>
+
+          <!-- Right Interactive Dragon Trigger (Flanks Active Section, Closed by Default) -->
+          <button id="dock-dragon-trigger" type="button" onclick="toggleDockMascot(this)" aria-expanded="false" aria-label="Mostra draghetto nel dock" class="engrave-3d-dark relative flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-card-slate text-crimson-cta cursor-pointer transition-transform duration-state-change active:scale-95">
+            <span class="material-symbols-outlined text-label-sm" aria-hidden="true">local_fire_department</span>
+            <span class="dock-mascot pointer-events-none absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border border-emerald-live bg-tile-slate shadow-lg opacity-0 scale-0 translate-y-2 transition-transform,opacity duration-surface-enter ease-surface-enter" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="h-5 w-5">
+                <path d="M20,15 C20,10 16,6 11,6 L13,3 L9,5 L6,3 L7,7 C4,8 3,11 5,14 L3,16 L8,16 C9,19 13,20 16,19 L19,21 L18,17 Z" fill="#10B981" stroke="#0F172A" stroke-width="1.3" stroke-linejoin="round"></path>
+                <circle cx="9" cy="9.5" r="1.2" fill="#FCD34D"></circle>
+                <path d="M17,13 L13,11" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round"></path>
+              </svg>
+            </span>
+          </button>
+
+          <button type="button" data-carousel-tab="true" onclick="setActiveCarouselTab(this)" class="flex flex-col items-center gap-0.5 min-w-0 rounded-lg px-0.5 py-0.5 cursor-pointer">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-crimson-cta border border-ink-dark text-on-crimson-cta">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">palette</span>
+            </span>
+            <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Disegno</span>
+          </button>
+
+          <button type="button" data-carousel-tab="true" onclick="setActiveCarouselTab(this)" class="flex flex-col items-center gap-0.5 min-w-0 rounded-lg px-0.5 py-0.5 cursor-pointer">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-gold-bright border border-ink-dark text-ink-dark">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">menu_book</span>
+            </span>
+            <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Quaderno</span>
+          </button>
+
+          <button type="button" data-carousel-tab="true" onclick="setActiveCarouselTab(this)" class="flex flex-col items-center gap-0.5 min-w-0 rounded-lg px-0.5 py-0.5 cursor-pointer">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-violet-creative border border-ink-dark text-on-violet-creative">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">music_note</span>
+            </span>
+            <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Musica</span>
+          </button>
+
+          <button type="button" data-carousel-tab="true" onclick="setActiveCarouselTab(this)" class="flex flex-col items-center gap-0.5 min-w-0 rounded-lg px-0.5 py-0.5 cursor-pointer">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-live border border-ink-dark text-on-emerald-live">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">dialpad</span>
+            </span>
+            <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Tastiera</span>
+          </button>
+
+          <button type="button" class="flex flex-col items-center gap-0.5 min-w-0 rounded-lg px-0.5 py-0.5 cursor-pointer">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-crimson-cta border border-gold-bright text-on-crimson-cta">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">gif_box</span>
+            </span>
+            <span class="font-label font-extrabold text-[10px] leading-tight text-gold-bright">GIF</span>
+          </button>
+
+          <button type="button" onclick="toggleDrawer()" class="flex flex-col items-center gap-0.5 min-w-0 rounded-lg px-0.5 py-0.5 cursor-pointer">
+            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-card-slate border border-ink-dark text-ink-light">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">expand_less</span>
+            </span>
+            <span class="font-label font-extrabold text-[10px] leading-tight text-ink-light">Altro</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Overlapping Persistent Crimson Call Mom & Dad Button -->
+      <a href="#chiama-mamma-papa" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="glass-pill-soft absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 flex items-center justify-center gap-gutter-sm rounded-full bg-crimson-cta text-on-crimson-cta py-gutter-xs px-gutter-md no-underline cursor-pointer transition-transform duration-state-change ease-state-change hover:brightness-110 active:translate-y-0.5">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">call</span>
+        <span data-design-text-token="title-sm" class="font-title text-title-sm">Chiama Mamma o Papà</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Floating Transparent, Resizable & Draggable Boombox Iframe Widget (Hidden by Default) -->
+  <div id="floating-boombox-widget" role="dialog" aria-label="Boombox Mini-Mixer Flottante" class="hidden fixed top-20 left-4 z-50 w-[300px] h-[250px] min-w-[220px] min-h-[190px] rounded-2xl bg-transparent backdrop-blur-md border-2 border-gold-frame/85 shadow-2xl flex flex-col overflow-hidden" style="resize: both;">
+    <!-- Draggable Handle Bar -->
+    <div id="boombox-drag-handle" class="flex items-center justify-between gap-2 px-2.5 py-1.5 bg-tile-slate/70 border-b border-gold-frame/50 cursor-move select-none touch-none">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="material-symbols-outlined text-title-sm text-gold-bright" aria-hidden="true">drag_indicator</span>
+        <span class="font-display text-title-sm text-gold-bright truncate">Boombox 3D</span>
+      </div>
+      <button type="button" onclick="closeBoomboxWidget()" aria-label="Chiudi widget Boombox" class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-crimson-cta text-on-crimson-cta cursor-pointer hover:brightness-110">
+        <span class="material-symbols-outlined text-label-sm" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Transparent Embedded Iframe Widget -->
+    <iframe id="boombox-widget-iframe" title="Boombox Mini-Mixer" allowtransparency="true" class="w-full flex-1 border-0 bg-transparent" srcdoc="&lt;!DOCTYPE html&gt;&lt;html lang=&#39;it&#39;&gt;&lt;head&gt;&lt;meta charset=&#39;UTF-8&#39;&gt;&lt;style&gt;html,body{margin:0;padding:10px;background:transparent;color:#F8FAFC;font-family:Nunito,sans-serif;box-sizing:border-box;height:100%;display:flex;flex-direction:column;gap:8px;}*{box-sizing:border-box;}.deck{background:rgba(34,48,61,0.58);border:1.5px solid rgba(245,158,11,0.75);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-between;}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;}.title{font-weight:800;font-size:13px;color:#FCD34D;}.sub{font-size:11px;color:#4EDEA3;}.btn{border:1.5px solid #0F172A;border-radius:999px;padding:5px 10px;font-weight:800;font-size:11px;cursor:pointer;background:#10B981;color:#052E16;}.eq{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}.band{background:rgba(15,23,42,0.55);border-radius:10px;padding:6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:800;}.band input{width:100%;accent-color:#FCD34D;}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&#39;deck&#39;&gt;&lt;div class=&#39;row&#39;&gt;&lt;div&gt;&lt;div class=&#39;title&#39;&gt;Super Moby Beat&lt;/div&gt;&lt;div class=&#39;sub&#39; id=&#39;st&#39;&gt;In pausa • Mixer 3D&lt;/div&gt;&lt;/div&gt;&lt;button class=&#39;btn&#39; id=&#39;pb&#39; onclick=&#39;var s=document.getElementById(&#34;st&#34;),b=document.getElementById(&#34;pb&#34;);if(b.textContent===&#34;Play&#34;){b.textContent=&#34;Pausa&#34;;s.textContent=&#34;In onda • 120 BPM&#34;;}else{b.textContent=&#34;Play&#34;;s.textContent=&#34;In pausa • Mixer 3D&#34;;}&#39;&gt;Play&lt;/button&gt;&lt;/div&gt;&lt;div class=&#39;eq&#39;&gt;&lt;label class=&#39;band&#39;&gt;BASSI&lt;input type=&#39;range&#39; min=&#39;0&#39; max=&#39;100&#39; value=&#39;72&#39;&gt;&lt;/label&gt;&lt;label class=&#39;band&#39;&gt;MEDI&lt;input type=&#39;range&#39; min=&#39;0&#39; max=&#39;100&#39; value=&#39;58&#39;&gt;&lt;/label&gt;&lt;label class=&#39;band&#39;&gt;ALTI&lt;input type=&#39;range&#39; min=&#39;0&#39; max=&#39;100&#39; value=&#39;80&#39;&gt;&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"></iframe>
+
+    <!-- Bottom-Right Resize Handle -->
+    <div id="boombox-resize-handle" aria-label="Ridimensiona widget Boombox" class="absolute bottom-0 right-0 z-10 flex h-5 w-5 items-end justify-end p-0.5 cursor-nwse-resize text-gold-bright touch-none select-none">
+      <span class="material-symbols-outlined text-label-sm" aria-hidden="true">south_east</span>
+    </div>
+  </div>
+
+  <script>
+    function setActiveCarouselTab(tab) {
+      var carousel = document.getElementById('dock-carousel');
+      var cat = document.getElementById('dock-cat-trigger');
+      var dragon = document.getElementById('dock-dragon-trigger');
+      if (!carousel || !cat || !dragon) return;
+      carousel.querySelectorAll('[data-carousel-tab="true"]').forEach(function (el) {
+        el.classList.remove('active-carousel-tab', 'px-1');
+        el.classList.add('px-0.5');
+      });
+      tab.classList.remove('px-0.5');
+      tab.classList.add('active-carousel-tab', 'px-1');
+      carousel.insertBefore(cat, tab);
+      carousel.insertBefore(dragon, tab.nextSibling);
+    }
+    function toggleDockMascot(btn) {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      var next = !expanded;
+      btn.setAttribute('aria-expanded', String(next));
+      var mascot = btn.querySelector('.dock-mascot');
+      if (!mascot) return;
+      if (next) {
+        mascot.classList.remove('opacity-0', 'scale-0', 'translate-y-2');
+        mascot.classList.add('opacity-100', 'scale-100', '-translate-y-8');
+      } else {
+        mascot.classList.remove('opacity-100', 'scale-100', '-translate-y-8');
+        mascot.classList.add('opacity-0', 'scale-0', 'translate-y-2');
+      }
+    }
+    function setLang(btn) {
+      document.querySelectorAll('.lang-btn').forEach(function (el) {
+        el.classList.remove('bg-sky-action', 'text-on-sky-action');
+        el.classList.add('bg-ink-light', 'text-ink-dark');
+      });
+      btn.classList.remove('bg-ink-light', 'text-ink-dark');
+      btn.classList.add('bg-sky-action', 'text-on-sky-action');
+    }
+
+    function toggleAudioPlay() {
+      var icon = document.getElementById('play-icon');
+      var btn = document.getElementById('spotify-connect-btn');
+      if (!icon) return;
+      var playing = icon.textContent.trim() === 'pause';
+      icon.textContent = playing ? 'play_arrow' : 'pause';
+      if (btn) {
+        var span = btn.querySelector('span');
+        if (span) span.textContent = playing ? 'Connetti' : 'In onda';
+      }
+    }
+
+    function toggleUpperDeckDrawer() {
+      var drawer = document.getElementById('upper-deck-drawer');
+      var btn = document.getElementById('upper-deck-btn');
+      var chevron = document.getElementById('upper-deck-chevron');
+      if (!drawer) return;
+      var willOpen = drawer.classList.contains('hidden');
+      drawer.classList.toggle('hidden', !willOpen);
+      if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+      if (chevron) chevron.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    function triggerMobyBounce(el) {
+      if (!el) return;
+      el.classList.remove('animate-moby-pop');
+      void el.offsetWidth;
+      el.classList.add('animate-moby-pop');
+    }
+
+    function openBoomboxWidget() {
+      var widget = document.getElementById('floating-boombox-widget');
+      if (!widget) return;
+      widget.classList.remove('hidden');
+    }
+
+    function closeBoomboxWidget() {
+      var widget = document.getElementById('floating-boombox-widget');
+      if (!widget) return;
+      widget.classList.add('hidden');
+    }
+
+    (function initFloatingBoombox() {
+      var widget = document.getElementById('floating-boombox-widget');
+      var dragHandle = document.getElementById('boombox-drag-handle');
+      var resizeHandle = document.getElementById('boombox-resize-handle');
+      if (!widget || !dragHandle || !resizeHandle) return;
+
+      var mode = null;
+      var startX = 0, startY = 0, startLeft = 0, startTop = 0, startW = 0, startH = 0;
+
+      dragHandle.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return;
+        mode = 'drag';
+        var rect = widget.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        startLeft = rect.left;
+        startTop = rect.top;
+        dragHandle.setPointerCapture(e.pointerId);
+      });
+
+      resizeHandle.addEventListener('pointerdown', function (e) {
+        mode = 'resize';
+        var rect = widget.getBoundingClientRect();
+        startX = e.clientX;
+        startY = e.clientY;
+        startW = rect.width;
+        startH = rect.height;
+        resizeHandle.setPointerCapture(e.pointerId);
+      });
+
+      window.addEventListener('pointermove', function (e) {
+        if (!mode) return;
+        if (mode === 'drag') {
+          widget.style.left = Math.max(8, startLeft + (e.clientX - startX)) + 'px';
+          widget.style.top = Math.max(8, startTop + (e.clientY - startY)) + 'px';
+        } else if (mode === 'resize') {
+          widget.style.width = Math.max(220, startW + (e.clientX - startX)) + 'px';
+          widget.style.height = Math.max(190, startH + (e.clientY - startY)) + 'px';
+        }
+      });
+
+      window.addEventListener('pointerup', function () {
+        mode = null;
+      });
+    })();
+
+    function togglePassport() {
+      var grid = document.getElementById('passport-grid');
+      var chevron = document.getElementById('passport-chevron');
+      if (!grid) return;
+      grid.classList.toggle('hidden');
+      if (chevron) {
+        chevron.style.transform = grid.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+      }
+    }
+
+    function openHeroFlight() {
+      // Interactive hook for Vai in volo
+    }
+
+    var mobyFlightRunning = false;
+
+    function spawnThousandConfetti(originX, originY) {
+      var canvas = document.getElementById('moby-confetti-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var vw = window.innerWidth;
+      var vh = window.innerHeight;
+      canvas.width = Math.floor(vw * dpr);
+      canvas.height = Math.floor(vh * dpr);
+      canvas.style.width = vw + 'px';
+      canvas.style.height = vh + 'px';
+      canvas.classList.remove('hidden');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var palette = ['#FCD34D', '#F59E0B', '#E11D48', '#38BDF8', '#10B981', '#8B5CF6', '#F8FAFC'];
+      var COUNT = 1000;
+      var particles = new Array(COUNT);
+
+      for (var i = 0; i < COUNT; i++) {
+        var angle = Math.random() * Math.PI * 2;
+        var speed = 2.2 + Math.pow(Math.random(), 0.7) * 14.5;
+        particles[i] = {
+          x: originX + (Math.random() - 0.5) * 18,
+          y: originY + (Math.random() - 0.5) * 10,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (2.5 + Math.random() * 4.5),
+          w: 4 + Math.random() * 5.5,
+          h: 2.5 + Math.random() * 3.5,
+          color: palette[i % palette.length],
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.28,
+          tilt: Math.random() * Math.PI * 2,
+          tiltSpeed: 0.08 + Math.random() * 0.14,
+          alpha: 1,
+          decay: 0.008 + Math.random() * 0.009,
+          shape: i % 5 === 0 ? 1 : 0
+        };
+      }
+
+      var lastTime = performance.now();
+      function tick(now) {
+        var dt = Math.min((now - lastTime) / 16.6667, 2.2);
+        lastTime = now;
+
+        ctx.clearRect(0, 0, vw, vh);
+        var alive = 0;
+
+        for (var i = 0; i < COUNT; i++) {
+          var p = particles[i];
+          if (p.alpha <= 0.02) continue;
+          alive++;
+
+          p.vx *= Math.pow(0.982, dt);
+          p.vy = p.vy * Math.pow(0.982, dt) + 0.24 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.rot += p.rotSpeed * dt;
+          p.tilt += p.tiltSpeed * dt;
+          p.alpha -= p.decay * dt;
+
+          if (p.alpha <= 0.02 || p.y > vh + 24) {
+            p.alpha = 0;
+            continue;
+          }
+
+          var scaleY = Math.cos(p.tilt);
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(1, scaleY);
+          ctx.fillStyle = p.color;
+          if (p.shape === 1) {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.w * 0.42, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+          }
+          ctx.restore();
+        }
+
+        if (alive > 0) {
+          requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, vw, vh);
+          canvas.classList.add('hidden');
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    function openMobyModal() {
+      var panel = document.getElementById('moby-assistant-panel');
+      if (panel && !panel.classList.contains('hidden')) {
+        panel.classList.add('hidden');
+        return;
+      }
+      if (mobyFlightRunning) return;
+      mobyFlightRunning = true;
+
+      var crest = document.getElementById('moby-superman-crest');
+      var mergeFlash = document.getElementById('moby-merge-flash');
+      var flyer = document.getElementById('moby-flyer');
+      var clickBadge = document.getElementById('moby-click-badge');
+      var bgTrack = document.getElementById('moby-bg-track');
+      var windStreaks = document.getElementById('moby-wind-streaks');
+      var btn = document.getElementById('attiva-moby-btn');
+      var stageBg = document.getElementById('hero-stage-bg');
+
+      // Beat 1: Superman logo swoops in & merges with the Mobi icon
+      if (crest) {
+        crest.classList.remove('hidden', 'animate-superman-merge');
+        void crest.offsetWidth;
+        crest.classList.add('animate-superman-merge');
+      }
+      setTimeout(function () {
+        if (mergeFlash) {
+          mergeFlash.classList.remove('hidden', 'animate-merge-flash');
+          void mergeFlash.offsetWidth;
+          mergeFlash.classList.add('animate-merge-flash');
+        }
+        if (flyer) {
+          flyer.style.transform = 'translate3d(0, 0, 0) scale(1.16)';
+        }
+      }, 310);
+
+      // Beat 2: Merged Super-Mobi flies smoothly L->R towards "Attiva Moby" while background scrolls R->L at max FPS
+      setTimeout(function () {
+        if (!flyer || !btn) {
+          mobyFlightRunning = false;
+          return;
+        }
+        if (clickBadge) clickBadge.style.opacity = '0.25';
+        if (windStreaks) windStreaks.classList.remove('hidden');
+
+        // Read layout geometry once before rAF loop for zero layout thrashing
+        var flyerRect = flyer.getBoundingClientRect();
+        var btnRect = btn.getBoundingClientRect();
+        var distX = (btnRect.left + btnRect.width * 0.5) - (flyerRect.left + flyerRect.width * 0.5);
+        var distY = (btnRect.top + btnRect.height * 0.5) - (flyerRect.top + flyerRect.height * 0.5);
+        var impactX = btnRect.left + btnRect.width * 0.5;
+        var impactY = btnRect.top + btnRect.height * 0.5;
+
+        var flightDuration = 880;
+        var startTime = performance.now();
+
+        function easeInOutQuart(t) {
+          return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+        }
+
+        function flightStep(now) {
+          var raw = Math.min((now - startTime) / flightDuration, 1);
+          var e = easeInOutQuart(raw);
+
+          var curX = distX * e;
+          var arcY = Math.sin(raw * Math.PI) * -14;
+          var curY = distY * e + arcY;
+          var curScale = 1.16 - 0.14 * e + Math.sin(raw * Math.PI) * 0.12;
+          var curRot = Math.sin(raw * Math.PI) * 14;
+
+          // Merged Super-Mobi flies left-to-right
+          flyer.style.transform =
+            'translate3d(' + curX.toFixed(2) + 'px, ' + curY.toFixed(2) + 'px, 0) ' +
+            'scale(' + curScale.toFixed(3) + ') rotate(' + curRot.toFixed(2) + 'deg)';
+
+          // Opposite right-to-left background scroll for speed illusion
+          if (bgTrack) {
+            bgTrack.style.transform = 'translate3d(' + (-e * 50).toFixed(3) + '%, 0, 0)';
+          }
+          if (windStreaks) {
+            windStreaks.style.transform = 'translate3d(' + (110 - e * 330).toFixed(1) + 'px, 0, 0)';
+          }
+          if (stageBg) {
+            stageBg.style.transform = 'scale(1.16) translate3d(' + (-e * 7).toFixed(2) + '%, 0, 0)';
+          }
+
+          if (raw < 1) {
+            requestAnimationFrame(flightStep);
+          } else {
+            // Beat 3: Upon reaching "Attiva Moby", button explodes into 1,000 confettis!
+            flyer.style.opacity = '0';
+            btn.classList.add('animate-btn-explode');
+            spawnThousandConfetti(impactX, impactY);
+
+            // Beat 4: Reveal Moby Assistant Panel & restore controls cleanly
+            setTimeout(function () {
+              if (panel) panel.classList.remove('hidden');
+              btn.classList.remove('animate-btn-explode');
+              flyer.style.transform = 'translate3d(0, 0, 0) scale(1)';
+              flyer.style.opacity = '1';
+              if (clickBadge) clickBadge.style.opacity = '1';
+              if (bgTrack) bgTrack.style.transform = 'translate3d(0, 0, 0)';
+              if (stageBg) stageBg.style.transform = 'translate3d(0, 0, 0) scale(1)';
+              if (windStreaks) {
+                windStreaks.classList.add('hidden');
+                windStreaks.style.transform = 'translate3d(0, 0, 0)';
+              }
+              if (mergeFlash) mergeFlash.classList.add('hidden');
+              mobyFlightRunning = false;
+            }, 460);
+          }
+        }
+
+        requestAnimationFrame(flightStep);
+      }, 420);
+    }
+
+    function closeMobyAssistant() {
+      var panel = document.getElementById('moby-assistant-panel');
+      var crest = document.getElementById('moby-superman-crest');
+      if (panel) panel.classList.add('hidden');
+      if (crest) {
+        crest.classList.remove('animate-superman-merge');
+        crest.classList.add('hidden');
+      }
+    }
+
+    function selectMobyPrompt(topic) {
+      var reply = document.getElementById('moby-assistant-reply');
+      if (!reply) return;
+      if (topic === 'compiti') {
+        reply.textContent = 'Perfetto Leo! Dimmi l\'esercizio di matematica o scienze e lo risolviamo insieme passo dopo passo.';
+      } else {
+        reply.textContent = 'C\'era una volta un giovane esploratore con lo scudo dorato che volava sopra la città di Moby...';
+      }
+    }
+
+    function toggleHeroDrawer(which) {
+      var panels = ['canali', 'giochi'];
+      var target = document.getElementById('hero-drawer-' + which);
+      if (!target) return;
+      var willOpen = target.classList.contains('hidden');
+      panels.forEach(function (id) {
+        var panel = document.getElementById('hero-drawer-' + id);
+        var btn = document.getElementById('drawer-btn-' + id);
+        var chevron = document.getElementById('drawer-chevron-' + id);
+        var isTarget = id === which && willOpen;
+        if (panel) panel.classList.toggle('hidden', !isTarget);
+        if (btn) btn.setAttribute('aria-expanded', String(isTarget));
+        if (chevron) chevron.style.transform = isTarget ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    }
+
+    function toggleDrawer() {
+      // Interactive hook for Altro / Menu drawer
+    }
+
+    var gamePortalLaunching = false;
+
+    function spawnLaunchExplosion(layer) {
+      if (!layer) return;
+      layer.innerHTML = '';
+      var colors = ['#FCD34D', '#F59E0B', '#38BDF8', '#E11D48', '#10B981', '#F8FAFC'];
+      for (var i = 0; i < 28; i++) {
+        var p = document.createElement('span');
+        var angle = (Math.PI * 2 * i) / 28 + (Math.random() * 0.2 - 0.1);
+        var dist = 70 + Math.random() * 120;
+        var lx = Math.round(Math.cos(angle) * dist);
+        var ly = Math.round(Math.sin(angle) * dist);
+        var lrot = Math.round(Math.random() * 480 - 240) + 'deg';
+        var size = (7 + Math.floor(Math.random() * 8)) + 'px';
+        p.className = 'launch-particle ' + (i % 3 === 0 ? 'rounded-sm' : 'rounded-full');
+        p.style.width = size;
+        p.style.height = size;
+        p.style.backgroundColor = colors[i % colors.length];
+        p.style.boxShadow = '0 0 8px ' + colors[i % colors.length];
+        p.style.setProperty('--lx', lx + 'px');
+        p.style.setProperty('--ly', ly + 'px');
+        p.style.setProperty('--lrot', lrot);
+        layer.appendChild(p);
+      }
+      setTimeout(function () {
+        if (layer) layer.innerHTML = '';
+      }, 750);
+    }
+
+    function openGamePortal(event, url, title) {
+      if (event) event.preventDefault();
+      if (gamePortalLaunching) return;
+      gamePortalLaunching = true;
+
+      var transition = document.getElementById('game-launch-transition');
+      var avatarBurst = document.getElementById('launch-avatar-burst');
+      var shockwave = document.getElementById('launch-shockwave');
+      var burstLayer = document.getElementById('launch-confetti-layer');
+      var appSlug = (title && title.toLowerCase().indexOf('park') !== -1) ? 'park-skate' : 'flipper';
+
+      // Step 1: Mobile Kid avatar expands from center
+      if (transition && avatarBurst && shockwave) {
+        transition.classList.remove('hidden');
+        avatarBurst.classList.remove('animate-avatar-expand-explode');
+        shockwave.classList.remove('animate-launch-shockwave');
+        void avatarBurst.offsetWidth;
+        avatarBurst.classList.add('animate-avatar-expand-explode');
+      }
+
+      // Step 2: Avatar explodes into shockwave + particles at peak expansion
+      setTimeout(function () {
+        if (shockwave) {
+          void shockwave.offsetWidth;
+          shockwave.classList.add('animate-launch-shockwave');
+        }
+        spawnLaunchExplosion(burstLayer);
+      }, 420);
+
+      // Step 3: Navigate into the dedicated Mobile Kid Browser Sicuro screen
+      setTimeout(function () {
+        if (transition) transition.classList.add('hidden');
+        gamePortalLaunching = false;
+        window.location.href = '../web-portal/WebPortal.html?app=' + appSlug;
+      }, 720);
+    }
+  </script>
+
+  <!-- Mobile Kid Avatar Center-Expand & Explosion Transition Overlay -->
+  <div id="game-launch-transition" class="hidden fixed inset-0 z-[60] pointer-events-none flex items-center justify-center bg-slate-canvas-bottom/40 backdrop-blur-[2px]" aria-hidden="true">
+    <div class="relative flex items-center justify-center">
+      <div id="launch-shockwave" class="absolute h-24 w-24 rounded-full border-gold-bright"></div>
+      <div id="launch-confetti-layer" class="absolute inset-0 overflow-visible"></div>
+      <div id="launch-avatar-burst" class="relative h-24 w-24 rounded-full gold-engraved-3d bg-tile-slate overflow-hidden shadow-[0_0_24px_rgba(251,191,36,0.75)]">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCjQM7q6wL83kM_FnSYWdYOGI5yyFdOLEQhmq7dI36Gv377fEthBMp62-_teJgzWqjIxVnyb7t-EH-RRhQ_YftsvgGgi8WhrRl6N7bcFbGnyQ7F2c3pT9C25NQ60OW_1Fn77p7SGY3KZJiQ7kRpJAw9buAgWNaCgP_VWzUgTpo9QJ1A9FGpfgNTy7gv-o4xhekoywVUPtqF0LYaoMMqHOBQ-MPMZTclwvAA2P6abboAFMoj4edwZ8uBRAWe" alt class="h-full w-full object-cover object-top scale-110" data-stitch-original-src="3d52848b79f12296===../../uploads/image_8-0acf39.png">
+      </div>
+    </div>
+  </div>
+
+  <!-- Hardware-Accelerated 1,000-Confetti Canvas Overlay (60-120fps) -->
+  <canvas id="moby-confetti-canvas" class="hidden fixed inset-0 z-[70] pointer-events-none" aria-hidden="true"></canvas>
+
+
+</body></html>

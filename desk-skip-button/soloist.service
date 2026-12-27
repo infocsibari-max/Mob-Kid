@@ -1,0 +1,19 @@
+[Unit]
+Description=Spotify Soloist Headless Player (Desk Skip Button)
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+SupplementaryGroups=audio
+# Store SOLOIST_API_KEY in /etc/soloist.env with permissions 600 (never hard-code it here).
+EnvironmentFile=/etc/soloist.env
+ExecStart=/home/pi/soloist/soloist --device-name "Desk Skip Button" --api-key ${SOLOIST_API_KEY} --ws 127.0.0.1:9090
+Restart=on-failure
+RestartSec=5
+# Exit code 10 means the Soloist build expired (90-day limit); do not restart in a loop.
+RestartPreventExitStatus=10
+
+[Install]
+WantedBy=multi-user.target

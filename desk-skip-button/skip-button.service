@@ -1,0 +1,17 @@
+[Unit]
+Description=GPIO17 Skip Button Controller for Spotify Soloist
+After=network-online.target soloist.service
+Wants=soloist.service
+
+[Service]
+Type=simple
+User=pi
+SupplementaryGroups=gpio
+WorkingDirectory=/home/pi/desk-skip-button
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/desk-skip-button/.venv/bin/python /home/pi/desk-skip-button/button.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
