@@ -8,10 +8,16 @@ import {
 } from '../data/launcherData';
 import type { AvatarAccessories } from './HeroStage';
 import {
+  AnchoredAvatar,
+  DEFAULT_GLASSES_FIT,
+  type GlassesFit,
+} from './AnchoredAvatar';
+import {
   AvatarGlassesSvg,
   GLASSES_COLLECTION,
   type GlassesStyleId,
 } from './AvatarGlasses';
+import { BiometricFaceCalibrator } from './BiometricFaceCalibrator';
 import { audioSynth } from '../utils/audioSynth';
 
 function ModalFrame({
@@ -57,16 +63,21 @@ function ModalFrame({
 export function AvatarStudioModal({
   open,
   accessories,
+  glassesFit,
+  onChangeGlassesFit,
   onToggle,
   onSelectGlasses,
   onClose,
 }: {
   open: boolean;
   accessories: AvatarAccessories;
+  glassesFit: GlassesFit;
+  onChangeGlassesFit: (next: GlassesFit) => void;
   onToggle: (key: keyof AvatarAccessories) => void;
   onSelectGlasses: (styleId: GlassesStyleId | null) => void;
   onClose: () => void;
 }) {
+  const [fitOpen, setFitOpen] = useState(true);
   if (!open) return null;
   const activeStyle: GlassesStyleId = accessories.glassesStyle || 'neon-visor';
   const items: Array<{ key: 'aura' | 'magicFilter'; label: string; icon: string }> = [
@@ -77,43 +88,152 @@ export function AvatarStudioModal({
   return (
     <ModalFrame title="Personalizza Leo" icon="checkroom" onClose={onClose}>
       <div className="flex flex-col gap-3">
-        {/* Live Mini Preview of Leo */}
-        <div
-          className={`relative rounded-xl border border-gold-frame/50 overflow-hidden bg-tile-slate h-36 flex items-end justify-center ${
-            accessories.magicFilter ? 'saturate-150 contrast-110' : ''
-          }`}
-        >
-          <img
-            src={ASSETS.heroBg}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 h-full w-full object-cover opacity-80"
+        {/* Clean Direct Face View (opens directly on Leo's face to place geometric anchor points) */}
+        {accessories.glasses ? (
+          <BiometricFaceCalibrator
+            glassesStyle={activeStyle}
+            glassesFit={glassesFit}
+            magicFilter={accessories.magicFilter}
+            onChangeFit={onChangeGlassesFit}
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent opacity-65" />
-          {accessories.aura && (
-            <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 h-28 w-28 rounded-full bg-gold-bright/30 blur-xl" />
-          )}
-          <div className="relative inline-flex items-end justify-center z-10">
-            <img
-              src={ASSETS.leoAvatar}
-              alt="Anteprima avatar di Leo"
-              referrerPolicy="no-referrer"
-              className="h-32 w-auto object-contain drop-shadow-xl select-none"
-            />
-            {accessories.glasses && (
-              <AvatarGlassesSvg
-                styleId={activeStyle}
-                uid="studio-preview"
-                className="pointer-events-none absolute left-1/2 top-[22.5%] -translate-x-1/2 -translate-y-1/2 z-20 w-[35%] h-auto drop-shadow-[0_2px_4px_rgba(9,13,22,0.75)]"
+        ) : (
+          <>
+            {/* Live Interactive Full Preview of Leo (Drag glasses directly onto eyes!) */}
+            <div
+              className={`relative rounded-xl border border-gold-frame/50 overflow-hidden bg-tile-slate h-48 flex items-end justify-center ${
+                accessories.magicFilter ? 'saturate-150 contrast-110' : ''
+              }`}
+            >
+              <img
+                src={ASSETS.heroBg}
+                alt=""
+                referrerPolicy="no-referrer"
+                className="absolute inset-0 h-full w-full object-cover opacity-80"
               />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-surface via-transparent to-transparent opacity-65" />
+              {accessories.aura && (
+                <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 h-32 w-32 rounded-full bg-gold-bright/30 blur-xl" />
+              )}
+              <AnchoredAvatar
+                heightClassName="h-44"
+                showGlasses={accessories.glasses}
+                glassesStyle={activeStyle}
+                glassesFit={glassesFit}
+                uid="studio-preview"
+                alt="Anteprima avatar di Leo"
+                wrapperClassName="z-10"
+                imgClassName="drop-shadow-xl"
+                editable={accessories.glasses}
+                onChangeFit={onChangeGlassesFit}
+              />
+              {accessories.glasses && (
+                <>
+                  <span className="absolute top-2 left-2 z-20 rounded-full bg-ink-dark/85 border border-gold-frame/60 px-2 py-0.5 font-label text-[9px] text-gold-bright">
+                    {GLASSES_COLLECTION.find((g) => g.id === activeStyle)?.name}
+                  </span>
+                  <span className="pointer-events-none absolute top-2 right-2 z-20 rounded-full bg-ink-dark/80 px-2 py-0.5 font-label text-[9px] text-ink-light/90">
+                    Trascina sugli occhi
+                  </span>
+                </>
+              )}
+            </div>
+
+            {/* Fine-Tune Calibration Controls (Full View Mode) */}
+            {accessories.glasses && (
+              <div className="rounded-xl bg-tile-slate/90 border border-gold-frame/40 overflow-hidden">
+                <div className="flex items-center justify-between px-3 py-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setFitOpen((v) => !v)}
+                    className="flex items-center gap-1.5 font-label text-[11px] text-gold-bright cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      tune
+                    </span>
+                    <span>Centra sugli occhi</span>
+                    <span className="material-symbols-outlined text-[15px]" aria-hidden="true">
+                      {fitOpen ? 'expand_less' : 'expand_more'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onChangeGlassesFit(DEFAULT_GLASSES_FIT);
+                      audioSynth.playChime('pop');
+                    }}
+                    className="rounded-full bg-card-slate hover:bg-tile-slate-hover px-2 py-0.5 font-label text-[9px] text-dark-on-surface cursor-pointer"
+                  >
+                    Ripristina
+                  </button>
+                </div>
+                {fitOpen && (
+                  <div className="px-3 pb-2.5 pt-1 border-t border-gold-frame/25 grid grid-cols-2 gap-x-3 gap-y-1.5">
+                    <label className="flex flex-col gap-0.5">
+                      <span className="flex justify-between font-label text-[9px] text-dark-on-surface">
+                        <span>Dimensione</span>
+                        <span className="font-mono text-gold-bright tabular-nums">{Math.round(glassesFit.scale)}%</span>
+                      </span>
+                      <input
+                        type="range"
+                        min={20}
+                        max={70}
+                        step={1}
+                        value={glassesFit.scale}
+                        onChange={(e) => onChangeGlassesFit({ ...glassesFit, scale: Number(e.target.value) })}
+                        className="w-full h-1.5 accent-amber-400 cursor-pointer"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-0.5">
+                      <span className="flex justify-between font-label text-[9px] text-dark-on-surface">
+                        <span>Altezza</span>
+                        <span className="font-mono text-gold-bright tabular-nums">{glassesFit.y.toFixed(0)}%</span>
+                      </span>
+                      <input
+                        type="range"
+                        min={8}
+                        max={55}
+                        step={0.5}
+                        value={glassesFit.y}
+                        onChange={(e) => onChangeGlassesFit({ ...glassesFit, y: Number(e.target.value) })}
+                        className="w-full h-1.5 accent-amber-400 cursor-pointer"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-0.5">
+                      <span className="flex justify-between font-label text-[9px] text-dark-on-surface">
+                        <span>Orizzontale</span>
+                        <span className="font-mono text-gold-bright tabular-nums">{glassesFit.x.toFixed(0)}%</span>
+                      </span>
+                      <input
+                        type="range"
+                        min={25}
+                        max={75}
+                        step={0.5}
+                        value={glassesFit.x}
+                        onChange={(e) => onChangeGlassesFit({ ...glassesFit, x: Number(e.target.value) })}
+                        className="w-full h-1.5 accent-amber-400 cursor-pointer"
+                      />
+                    </label>
+                    <label className="flex flex-col gap-0.5">
+                      <span className="flex justify-between font-label text-[9px] text-dark-on-surface">
+                        <span>Inclinazione</span>
+                        <span className="font-mono text-gold-bright tabular-nums">{glassesFit.rotate}°</span>
+                      </span>
+                      <input
+                        type="range"
+                        min={-15}
+                        max={15}
+                        step={1}
+                        value={glassesFit.rotate}
+                        onChange={(e) => onChangeGlassesFit({ ...glassesFit, rotate: Number(e.target.value) })}
+                        className="w-full h-1.5 accent-amber-400 cursor-pointer"
+                      />
+                    </label>
+                  </div>
+                )}
+              </div>
             )}
-          </div>
-          {accessories.glasses && (
-            <span className="absolute top-2 left-2 z-20 rounded-full bg-ink-dark/80 border border-gold-frame/60 px-2 py-0.5 font-label text-[9px] text-gold-bright">
-              {GLASSES_COLLECTION.find((g) => g.id === activeStyle)?.name}
-            </span>
-          )}
-        </div>
+          </>
+        )}
 
         {/* Galleria Occhiali */}
         <div className="flex flex-col gap-2">

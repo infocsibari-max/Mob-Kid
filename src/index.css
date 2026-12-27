@@ -385,6 +385,46 @@
 .animate-wind-clouds-rl {
   animation: windCloudsRL 1.15s linear forwards;
 }
+@keyframes cloudDriftA {
+  0% { transform: translate3d(115%, 0, 0); }
+  100% { transform: translate3d(-135%, 0, 0); }
+}
+@keyframes cloudDriftB {
+  0% { transform: translate3d(130%, 0, 0); }
+  100% { transform: translate3d(-145%, 0, 0); }
+}
+.animate-cloud-drift-a {
+  animation: cloudDriftA 16s linear infinite;
+}
+.animate-cloud-drift-b {
+  animation: cloudDriftB 22s linear -9s infinite;
+}
+.animate-cloud-drift-fast {
+  animation: cloudDriftA 5.5s linear -2s infinite;
+}
+@keyframes windGustPulse {
+  0%, 100% { opacity: 0.45; transform: translate3d(0, 0, 0); }
+  50% { opacity: 0.95; transform: translate3d(-10px, 0, 0); }
+}
+.animate-wind-gust {
+  animation: windGustPulse 0.42s ease-in-out infinite;
+}
+@keyframes capMicroBob {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-2.5px) rotate(1.8deg); }
+}
+@keyframes tasselMicroSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(7deg); }
+}
+.animate-cap-bob {
+  animation: capMicroBob 3.1s ease-in-out infinite;
+  transform-origin: center center;
+}
+.animate-tassel-sway {
+  animation: tasselMicroSway 2.4s ease-in-out infinite;
+  transform-origin: 75.5px 28px;
+}
 @keyframes confettiParticle {
   0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
   70% { opacity: 1; }
@@ -491,6 +531,45 @@
   background: linear-gradient(110deg, transparent 20%, rgba(254, 240, 138, 0.48) 46%, rgba(255, 255, 255, 0.72) 50%, rgba(56, 189, 248, 0.35) 55%, transparent 78%);
   animation: arcadeSheenSweep 3.4s ease-in-out infinite;
 }
+@keyframes lensGlareSweep {
+  0%, 16% {
+    transform: translateX(-115px) skewX(-24deg);
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateX(135px) skewX(-24deg);
+    opacity: 0.85;
+  }
+  60%, 100% {
+    transform: translateX(155px) skewX(-24deg);
+    opacity: 0;
+  }
+}
+@keyframes lensSparklePop {
+  0%, 34%, 56%, 100% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  42% {
+    transform: scale(1.18) rotate(18deg);
+    opacity: 1;
+  }
+  48% {
+    transform: scale(0.75) rotate(36deg);
+    opacity: 0.85;
+  }
+}
+.animate-lens-glare {
+  animation: lensGlareSweep 3.6s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+}
+.animate-lens-sparkle {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: lensSparklePop 3.6s ease-in-out infinite;
+}
 @keyframes avatarCenterExpand {
   0% { transform: scale(0.2) rotate(-12deg); opacity: 0; filter: brightness(1); }
   35% { transform: scale(1.25) rotate(4deg); opacity: 1; filter: brightness(1.15); }
@@ -540,6 +619,12 @@
   .animate-avatar-flight,
   .animate-bg-parallax-rl,
   .animate-wind-clouds-rl,
+  .animate-cloud-drift-a,
+  .animate-cloud-drift-b,
+  .animate-cloud-drift-fast,
+  .animate-wind-gust,
+  .animate-cap-bob,
+  .animate-tassel-sway,
   .animate-arcade-flip-a,
   .animate-arcade-flip-b,
   .animate-arcade-glow,
@@ -547,6 +632,8 @@
   .animate-avatar-expand-explode,
   .animate-launch-shockwave,
   .animate-portal-reveal,
+  .animate-lens-glare,
+  .animate-lens-sparkle,
   .animate-eq-bar {
     animation: none;
   }

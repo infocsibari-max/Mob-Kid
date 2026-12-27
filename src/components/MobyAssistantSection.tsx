@@ -119,7 +119,7 @@ export function MobyAssistantSection({
           bgTrackRef.current.style.transform = `translate3d(${(-e * 50).toFixed(3)}%, 0, 0)`;
         }
         if (windRef.current) {
-          windRef.current.style.transform = `translate3d(${(110 - e * 330).toFixed(1)}px, 0, 0)`;
+          windRef.current.style.transform = `translate3d(${(150 - e * 460).toFixed(1)}px, 0, 0)`;
         }
 
         if (raw < 1) {
@@ -204,7 +204,7 @@ export function MobyAssistantSection({
         </button>
       </div>
 
-      <div className="relative rounded-lg gold-engraved-3d overflow-hidden min-h-[96px] py-1 flex items-center justify-between px-gutter-md">
+      <div className="relative rounded-lg gold-engraved-3d overflow-hidden h-[98px] py-1 flex items-end justify-between px-gutter-md">
         <div
           ref={bgTrackRef}
           className="pointer-events-none absolute inset-y-0 left-0 w-[200%] flex gpu-layer"
@@ -225,18 +225,91 @@ export function MobyAssistantSection({
         </div>
         <div className="pointer-events-none absolute inset-0 bg-dark-surface opacity-45" />
 
+        {/* Ambient drifting sky clouds across Moby's futuristic skyline */}
+        <div className="pointer-events-none absolute inset-0 z-[5] overflow-hidden" aria-hidden="true">
+          <svg
+            viewBox="0 0 96 40"
+            className={`absolute top-1 left-0 w-[76px] h-auto opacity-65 gpu-layer ${
+              showWind ? 'animate-cloud-drift-fast' : 'animate-cloud-drift-a'
+            }`}
+          >
+            <path
+              d="M16,32 H78 C86,32 91,26 90,19 C89,12 82,8 75,10 C71,4 61,2 53,6 C47,1 35,2 30,9 C22,9 15,15 15,22 C9,23 7,32 16,32 Z"
+              fill="#F8FAFC"
+            />
+            <path
+              d="M14,29 H82 C85,29 88,26 88,24 C86,28 82,30 76,30 H18 C12,30 10,27 11,24 C10,27 11,29 14,29 Z"
+              fill="#BAE6FD"
+              opacity="0.7"
+            />
+          </svg>
+          <svg
+            viewBox="0 0 84 34"
+            className={`absolute top-6 left-0 w-[60px] h-auto opacity-45 gpu-layer ${
+              showWind ? 'animate-cloud-drift-fast' : 'animate-cloud-drift-b'
+            }`}
+          >
+            <path
+              d="M14,28 H70 C77,28 81,23 80,17 C79,11 73,8 67,9 C63,3 54,2 47,6 C41,2 31,4 27,10 C19,10 13,15 13,21 C8,22 7,28 14,28 Z"
+              fill="#E0F2FE"
+            />
+          </svg>
+        </div>
+
+        {/* High-speed clouds & curling wind gusts during Moby's flight */}
         {showWind && (
           <svg
             ref={windRef}
-            viewBox="0 0 340 96"
-            className="pointer-events-none absolute inset-0 z-10 h-full w-full gpu-layer"
+            viewBox="0 0 420 118"
+            className="pointer-events-none absolute inset-0 z-10 h-full w-full gpu-layer overflow-visible"
             aria-hidden="true"
           >
-            <g strokeLinecap="round" fill="none">
-              <line x1="220" y1="20" x2="325" y2="20" stroke="#38BDF8" strokeWidth="2.5" opacity="0.85" />
-              <line x1="65" y1="36" x2="170" y2="36" stroke="#FCD34D" strokeWidth="2" opacity="0.8" />
-              <line x1="150" y1="58" x2="285" y2="58" stroke="#F8FAFC" strokeWidth="2.5" opacity="0.7" />
-              <line x1="25" y1="76" x2="135" y2="76" stroke="#38BDF8" strokeWidth="2" opacity="0.75" />
+            {/* Fluffy foreground cloud cluster (top right) */}
+            <g transform="translate(268, 6)">
+              <path
+                d="M14,29 H76 C83,29 88,24 87,17 C86,11 80,7 73,9 C69,3 59,1 52,5 C46,0 35,2 30,8 C22,8 16,13 15,20 C9,21 7,29 14,29 Z"
+                fill="#F8FAFC"
+                opacity="0.92"
+              />
+              <path
+                d="M13,26 H79 C82,26 85,23 85,21 C83,25 79,27 73,27 H17 C12,27 9,24 10,22 C10,24 11,26 13,26 Z"
+                fill="#7DD3FC"
+                opacity="0.55"
+              />
+            </g>
+
+            {/* Fluffy mid-sky cloud cluster (left) */}
+            <g transform="translate(32, 46)">
+              <path
+                d="M12,25 H62 C68,25 72,21 71,15 C70,9 65,6 59,7 C55,2 47,1 41,5 C36,1 27,3 23,8 C17,8 12,12 12,17 C7,18 6,25 12,25 Z"
+                fill="#E0F2FE"
+                opacity="0.88"
+              />
+              <path
+                d="M12,23 H64 C67,23 69,20 69,18 C67,22 64,23 59,23 H15 C11,23 9,21 10,19 C9,21 10,23 12,23 Z"
+                fill="#38BDF8"
+                opacity="0.45"
+              />
+            </g>
+
+            {/* Fluffy lower cloud puff (bottom right) */}
+            <g transform="translate(310, 74)">
+              <path
+                d="M10,22 H54 C59,22 63,18 62,13 C61,8 56,5 51,6 C48,2 41,1 36,4 C31,1 24,2 20,7 C14,7 10,11 10,15 C6,16 5,22 10,22 Z"
+                fill="#F8FAFC"
+                opacity="0.82"
+              />
+            </g>
+
+            {/* Dynamic curling wind gusts & slipstream speed lines */}
+            <g strokeLinecap="round" fill="none" className="animate-wind-gust">
+              <path d="M235,20 H365 C376,20 380,10 370,7 C363,5 358,11 363,15" stroke="#F8FAFC" strokeWidth="3" opacity="0.88" />
+              <line x1="115" y1="30" x2="238" y2="30" stroke="#38BDF8" strokeWidth="2.8" opacity="0.92" />
+              <path d="M180,46 H312 C322,46 326,56 316,59 C310,61 305,56 309,52" stroke="#FCD34D" strokeWidth="2.4" opacity="0.88" />
+              <line x1="10" y1="54" x2="145" y2="54" stroke="#F8FAFC" strokeWidth="2.6" opacity="0.8" />
+              <path d="M135,74 H292 C304,74 308,65 299,62" stroke="#38BDF8" strokeWidth="2.6" opacity="0.88" />
+              <line x1="40" y1="90" x2="205" y2="90" stroke="#FCD34D" strokeWidth="2.2" opacity="0.82" />
+              <line x1="255" y1="100" x2="395" y2="100" stroke="#F8FAFC" strokeWidth="2.8" opacity="0.78" />
             </g>
           </svg>
         )}
@@ -245,24 +318,24 @@ export function MobyAssistantSection({
           type="button"
           onClick={launchMoby}
           aria-label="Attiva Assistente Moby"
-          className="relative z-20 flex flex-col items-center justify-center gap-0.5 rounded-xl px-1.5 py-0.5 cursor-pointer transition-transform duration-state-change hover:scale-105 active:scale-95 overflow-visible"
+          className="relative z-20 flex flex-col items-center justify-end gap-0.5 rounded-xl px-1.5 py-0.5 cursor-pointer transition-transform duration-state-change hover:scale-105 active:scale-95 overflow-visible"
         >
           <div
             ref={flyerRef}
-            className="relative flex flex-col items-center justify-end h-[66px] w-[68px] gpu-layer overflow-visible"
+            className="relative flex flex-col items-center justify-end h-[66px] w-[66px] gpu-layer overflow-visible"
           >
             <img
               src={ASSETS.mobyAssistant}
               alt="Assistente Moby"
               referrerPolicy="no-referrer"
-              className={`relative z-20 h-[56px] w-[56px] object-contain drop-shadow-[0_4px_6px_rgba(9,13,22,0.65)] transition-transform duration-200 ${
-                showCrest ? '-translate-y-[10px]' : 'translate-y-0'
+              className={`relative z-20 h-[62px] w-[62px] object-contain drop-shadow-[0_4px_6px_rgba(9,13,22,0.72)] transition-transform duration-200 ${
+                showCrest ? '-translate-y-[7px]' : 'translate-y-0'
               }`}
             />
             {showCrest && (
               <svg
                 viewBox="0 0 140 76"
-                className="animate-superman-merge pointer-events-none absolute left-1/2 bottom-[-3px] -translate-x-1/2 z-10 w-[96px] h-auto gpu-layer overflow-visible"
+                className="animate-superman-merge pointer-events-none absolute left-1/2 bottom-[-2px] -translate-x-1/2 z-10 w-[46px] h-auto gpu-layer overflow-visible"
                 aria-hidden="true"
               >
                 <defs>
@@ -440,7 +513,7 @@ export function MobyAssistantSection({
             )}
             {showFlash && (
               <span
-                className="animate-merge-flash pointer-events-none absolute left-1/2 bottom-[-2px] h-16 w-20 rounded-full border-[3px] border-gold-bright shadow-[0_0_18px_rgba(252,211,77,0.95)] gpu-layer"
+                className="animate-merge-flash pointer-events-none absolute left-1/2 bottom-[0px] h-12 w-14 rounded-full border-[3px] border-gold-bright shadow-[0_0_18px_rgba(252,211,77,0.95)] gpu-layer"
                 aria-hidden="true"
               />
             )}
@@ -457,14 +530,130 @@ export function MobyAssistantSection({
           ref={btnRef}
           type="button"
           onClick={launchMoby}
-          className={`relative z-10 glass-pill gpu-layer inline-flex items-center justify-center gap-gutter-xs rounded-full bg-ink-light text-ink-dark px-gutter-md py-gutter-xs cursor-pointer transition-all duration-state-change hover:brightness-95 overflow-visible whitespace-nowrap ${
+          aria-label={t.activateMoby}
+          className={`relative z-10 gpu-layer flex flex-col items-center justify-end gap-0.5 rounded-xl px-1.5 py-0.5 cursor-pointer transition-transform duration-state-change hover:scale-105 active:scale-95 overflow-visible ${
             explodingBtn ? 'animate-btn-explode' : ''
           }`}
         >
-          <span className="material-symbols-outlined text-title-md text-gold-frame" aria-hidden="true">
-            menu_book
+          {/* 3D Sculpted Graduation Cap Icon with idle micro-animation */}
+          <div className="flex h-[66px] items-end justify-center overflow-visible">
+            <svg
+              viewBox="0 0 88 64"
+              className="animate-cap-bob h-[52px] w-[68px] overflow-visible drop-shadow-[0_6px_8px_rgba(9,13,22,0.7)] gpu-layer"
+              aria-hidden="true"
+            >
+            <defs>
+              <linearGradient id="cap-top" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#334155" />
+                <stop offset="48%" stopColor="#1E293B" />
+                <stop offset="100%" stopColor="#090D16" />
+              </linearGradient>
+              <linearGradient id="cap-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#090D16" />
+                <stop offset="45%" stopColor="#1E293B" />
+                <stop offset="75%" stopColor="#334155" />
+                <stop offset="100%" stopColor="#090D16" />
+              </linearGradient>
+              <linearGradient id="cap-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#FEF9C3" />
+                <stop offset="40%" stopColor="#FACC15" />
+                <stop offset="100%" stopColor="#B45309" />
+              </linearGradient>
+            </defs>
+
+            {/* Skullcap crown beneath the mortarboard */}
+            <path
+              d="M22,30 L22,45 C22,52 66,52 66,45 L66,30 Z"
+              fill="url(#cap-crown)"
+              stroke="#020617"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            {/* Gold decorative band wrapping the crown base */}
+            <path
+              d="M22,41.5 C34,47 54,47 66,41.5 L66,45 C54,50.5 34,50.5 22,45 Z"
+              fill="url(#cap-gold)"
+              stroke="#020617"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+
+            {/* Mortarboard diamond underside thickness */}
+            <polygon
+              points="4,22 44,39 84,22 84,25.5 44,42.5 4,25.5"
+              fill="#020617"
+              stroke="#020617"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            {/* Mortarboard diamond top surface */}
+            <polygon
+              points="44,6 84,22 44,38 4,22"
+              fill="url(#cap-top)"
+              stroke="#020617"
+              strokeWidth="2.4"
+              strokeLinejoin="round"
+            />
+            {/* Crisp gold edge rim & glossy bevel highlight */}
+            <polyline
+              points="7,22 44,8.5 81,22"
+              fill="none"
+              stroke="rgba(148,163,184,0.55)"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+            <polygon
+              points="44,9 60,15.5 30,29 14,22"
+              fill="rgba(255,255,255,0.10)"
+            />
+
+            {/* Golden Tassel Cord & Fringe swinging over right edge */}
+            <path
+              d="M44,21.5 L72,27.5 C74.5,28 75.5,30 75.5,32.5 L75.5,33"
+              fill="none"
+              stroke="#020617"
+              strokeWidth="4.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M44,21.5 L72,27.5 C74.5,28 75.5,30 75.5,32.5 L75.5,33"
+              fill="none"
+              stroke="url(#cap-gold)"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            {/* Center Gold Button */}
+            <ellipse
+              cx="44"
+              cy="21.5"
+              rx="4.5"
+              ry="2.6"
+              fill="url(#cap-gold)"
+              stroke="#020617"
+              strokeWidth="1.4"
+            />
+            {/* Swaying Tassel Tail */}
+            <g className="animate-tassel-sway">
+              <line x1="75.5" y1="28" x2="75.5" y2="43" stroke="#020617" strokeWidth="4" strokeLinecap="round" />
+              <line x1="75.5" y1="28" x2="75.5" y2="43" stroke="url(#cap-gold)" strokeWidth="2.2" strokeLinecap="round" />
+              <circle cx="75.5" cy="43.5" r="3" fill="url(#cap-gold)" stroke="#020617" strokeWidth="1.2" />
+              <path
+                d="M72.5,46 L78.5,46 L80.5,56 L70.5,56 Z"
+                fill="url(#cap-gold)"
+                stroke="#020617"
+                strokeWidth="1.4"
+                strokeLinejoin="round"
+              />
+              <line x1="74" y1="48" x2="73.2" y2="55" stroke="#78350F" strokeWidth="0.9" opacity="0.6" />
+              <line x1="77" y1="48" x2="77.8" y2="55" stroke="#78350F" strokeWidth="0.9" opacity="0.6" />
+            </g>
+            </svg>
+          </div>
+          <span className="rounded-full bg-ink-light border-2 border-ink-dark px-gutter-sm py-0.5 font-display text-label-sm leading-none text-ink-dark whitespace-nowrap">
+            {t.activateMoby}
           </span>
-          <span className="font-display text-label-sm text-ink-dark">{t.activateMoby}</span>
         </button>
       </div>
 

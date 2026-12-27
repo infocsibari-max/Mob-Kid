@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ASSETS, type Translations } from '../data/launcherData';
 import { audioSynth } from '../utils/audioSynth';
-import { AvatarGlassesSvg, type GlassesStyleId } from './AvatarGlasses';
+import { AnchoredAvatar, DEFAULT_GLASSES_FIT, type GlassesFit } from './AnchoredAvatar';
+import type { GlassesStyleId } from './AvatarGlasses';
 
 export interface AvatarAccessories {
   shield: boolean;
@@ -17,6 +18,7 @@ interface HeroStageProps {
   points: number;
   flightActive: boolean;
   accessories: AvatarAccessories;
+  glassesFit?: GlassesFit;
   onToggleAccessory: (key: keyof AvatarAccessories) => void;
   onTriggerFlight: () => void;
   onOpenAvatarStudio: () => void;
@@ -32,6 +34,7 @@ export function HeroStage({
   points,
   flightActive,
   accessories,
+  glassesFit = DEFAULT_GLASSES_FIT,
   onToggleAccessory,
   onTriggerFlight,
   onOpenAvatarStudio,
@@ -42,8 +45,53 @@ export function HeroStage({
   onAddPoints,
 }: HeroStageProps) {
   const [zoom, setZoom] = useState(1);
+  const [avatarPos, setAvatarPos] = useState<{ x: number; y: number }>(() => {
+    try {
+      const raw = localStorage.getItem('mk_avatar_pos');
+      if (!raw) return { x: 0, y: 0 };
+      const parsed = JSON.parse(raw) as { x?: number; y?: number };
+      return {
+        x: typeof parsed.x === 'number' && Number.isFinite(parsed.x) ? parsed.x : 0,
+        y: typeof parsed.y === 'number' && Number.isFinite(parsed.y) ? parsed.y : 0,
+      };
+    } catch {
+      return { x: 0, y: 0 };
+    }
+  });
+  const [draggingAvatar, setDraggingAvatar] = useState(false);
   const [openDrawer, setOpenDrawer] = useState<'canali' | 'giochi' | null>(null);
   const [reaction, setReaction] = useState<string | null>(null);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const dragOriginRef = useRef<{ pointerX: number; pointerY: number; startX: number; startY: number } | null>(null);
+
+  const clamp = (val: number, min: number, max: number) => Math.min(max, Math.max(min, val));
+
+  const saveAvatarPos = (next: { x: number; y: number }) => {
+    setAvatarPos(next);
+    try {
+      localStorage.setItem('mk_avatar_pos', JSON.stringify(next));
+    } catch {
+      // Ignore storage quota issues
+    }
+  };
+
+  const resetAvatarView = () => {
+    setZoom(1);
+    saveAvatarPos({ x: 0, y: 0 });
+    audioSynth.playChime('pop');
+  };
+
+  // Perspective scale from vertical depth:
+  // Up (negative y) = behind / farther away (smaller).
+  // Down (positive y) = forward / closer (larger, cropped to half-body close-up).
+  const depthScale =
+    avatarPos.y < 0
+      ? clamp(1 + avatarPos.y / 210, 0.46, 1)
+      : clamp(1 + avatarPos.y / 165, 1, 2.05);
+  const effectiveScale = Number((zoom * depthScale).toFixed(3));
+  const isMoved = avatarPos.x !== 0 || avatarPos.y !== 0 || zoom !== 1;
+  const leoInFrontOfCat = avatarPos.y > 16;
 
   const toggleDrawer = (which: 'canali' | 'giochi') => {
     setOpenDrawer((prev) => (prev === which ? null : which));
@@ -149,6 +197,7 @@ export function HeroStage({
       <div className="glass-card relative z-10 rounded-2xl rounded-tr-none bg-card-slate px-gutter-md pt-gutter-md pb-0 overflow-hidden flex flex-col gap-gutter-md">
         {/* High-Impact Hero Visual Stage */}
         <div
+          ref={stageRef}
           className={`relative rounded-xl border-x-[2.5px] border-y-0 border-gold-frame overflow-hidden bg-tile-slate min-h-[276px] md:min-h-[320px] flex items-end justify-center shadow-[0_8px_16px_rgba(9,13,22,0.45)] transition-all duration-300 ${
             accessories.magicFilter ? 'saturate-150 contrast-110' : ''
           }`}
@@ -188,7 +237,20 @@ export function HeroStage({
           )}
 
           {/* Top-Right Stage Controls */}
-          <div className="absolute top-gutter-sm right-gutter-sm z-20 flex items-center gap-gutter-xs">
+          <div className="absolute top-gutter-sm right-gutter-sm z-30 flex items-center gap-gutter-xs">
+            {isMoved && (
+              <button
+                type="button"
+                onClick={resetAvatarView}
+                aria-label="Riporta Leo al centro"
+                title="Riporta al centro"
+                className="glass-pill flex h-7 w-7 items-center justify-center rounded-full bg-emerald-live text-on-emerald-live cursor-pointer hover:brightness-105"
+              >
+                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                  center_focus_strong
+                </span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setZoom((z) => Math.min(1.25, Number((z + 0.08).toFixed(2))))}
@@ -215,7 +277,7 @@ export function HeroStage({
                 onToggleAccessory('glasses');
                 audioSynth.playChime('sparkle');
               }}
-              aria-label="Attiva o nascondi occhiali Turbo"
+              aria-label="Attiva o nascondi occhiali"
               className={`glass-pill flex h-7 w-7 items-center justify-center rounded-full cursor-pointer hover:brightness-105 ${
                 accessories.glasses ? 'bg-gold-bright text-ink-dark ring-2 ring-ink-light' : 'bg-sky-action text-on-sky-action'
               }`}
@@ -313,39 +375,88 @@ export function HeroStage({
             </div>
           )}
 
-          {/* Central Character Focal Point: Leo + Accessories */}
+          {/* Central Character Focal Point: Draggable Leo with 3D Depth Perspective */}
           <div
-            className={`relative z-10 flex items-end justify-center gap-gutter-sm px-gutter-lg pt-gutter-md will-change-transform transition-transform duration-200 ${
-              flightActive ? 'animate-avatar-flight' : ''
+            onPointerDown={(e) => {
+              if (flightActive) return;
+              (e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId);
+              dragOriginRef.current = {
+                pointerX: e.clientX,
+                pointerY: e.clientY,
+                startX: avatarPos.x,
+                startY: avatarPos.y,
+              };
+              setDraggingAvatar(true);
+            }}
+            onPointerMove={(e) => {
+              if (!draggingAvatar || !dragOriginRef.current || flightActive) return;
+              const stageWidth = stageRef.current?.clientWidth || 360;
+              const maxX = Math.max(170, Math.round(stageWidth * 0.56));
+              const nextX = clamp(
+                dragOriginRef.current.startX + (e.clientX - dragOriginRef.current.pointerX),
+                -maxX,
+                maxX
+              );
+              const nextY = clamp(
+                dragOriginRef.current.startY + (e.clientY - dragOriginRef.current.pointerY),
+                -115,
+                165
+              );
+              setAvatarPos({ x: Math.round(nextX), y: Math.round(nextY) });
+            }}
+            onPointerUp={() => {
+              if (!draggingAvatar) return;
+              setDraggingAvatar(false);
+              dragOriginRef.current = null;
+              saveAvatarPos(avatarPos);
+            }}
+            onPointerCancel={() => {
+              setDraggingAvatar(false);
+              dragOriginRef.current = null;
+            }}
+            onDoubleClick={resetAvatarView}
+            title="Trascina Leo avanti, indietro o ai lati (doppio tocco per centrare)"
+            className={`relative flex items-end justify-center gap-gutter-sm px-gutter-lg pt-gutter-md touch-none select-none will-change-transform ${
+              leoInFrontOfCat ? 'z-20' : 'z-10'
+            } ${
+              flightActive
+                ? 'animate-avatar-flight'
+                : draggingAvatar
+                  ? 'cursor-grabbing'
+                  : 'cursor-grab transition-transform duration-150 ease-out'
             }`}
-            style={{ transform: flightActive ? undefined : `scale(${zoom})`, transformOrigin: 'bottom center' }}
+            style={{
+              transform: flightActive
+                ? undefined
+                : `translate3d(${avatarPos.x}px, ${avatarPos.y}px, 0) scale(${effectiveScale})`,
+              transformOrigin: 'center bottom',
+            }}
           >
             {accessories.aura && (
               <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 h-48 w-48 rounded-full bg-gold-bright/25 blur-2xl" />
             )}
 
-            <div className="animate-float-gentle relative inline-flex items-end justify-center">
-              <img
-                src={ASSETS.leoAvatar}
-                alt="Avatar 3D di Leo"
-                referrerPolicy="no-referrer"
-                className="h-52 md:h-60 w-auto object-contain drop-shadow-2xl select-none"
-              />
-
-              {/* Selected eyewear permanently anchored to Leo's nose bridge */}
-              {accessories.glasses && (
-                <AvatarGlassesSvg
-                  styleId={accessories.glassesStyle || 'neon-visor'}
-                  uid="hero-stage"
-                  className="pointer-events-none absolute left-1/2 top-[22.5%] -translate-x-1/2 -translate-y-1/2 z-20 w-[35%] h-auto drop-shadow-[0_3px_5px_rgba(9,13,22,0.75)]"
-                />
-              )}
-            </div>
+            <AnchoredAvatar
+              heightClassName="h-52 md:h-60"
+              showGlasses={accessories.glasses}
+              glassesStyle={accessories.glassesStyle || 'neon-visor'}
+              glassesFit={glassesFit}
+              uid="hero-stage"
+              alt="Avatar 3D di Leo"
+              wrapperClassName={draggingAvatar ? '' : 'animate-float-gentle'}
+              imgClassName={
+                avatarPos.y < -25
+                  ? 'drop-shadow-[0_4px_10px_rgba(9,13,22,0.45)] brightness-95'
+                  : avatarPos.y > 30
+                    ? 'drop-shadow-[0_14px_24px_rgba(9,13,22,0.85)]'
+                    : 'drop-shadow-2xl'
+              }
+            />
           </div>
 
           {/* Cutout Companion Kitten standing at Leo's feet on the right side of the stage */}
           {accessories.petCat && (
-            <div className="animate-moby-pop pointer-events-none absolute bottom-1 right-6 md:right-14 z-20 flex items-end justify-center">
+            <div className="animate-moby-pop pointer-events-none absolute bottom-1 right-6 md:right-14 z-[15] flex items-end justify-center">
               <img
                 src={ASSETS.catMascot}
                 alt="Compagno gattino"

@@ -5,6 +5,7 @@ import { FeaturedGamesSection } from './components/FeaturedGamesSection';
 import { FloatingBoomboxWidget } from './components/FloatingBoomboxWidget';
 import { GameLaunchOverlay } from './components/GameLaunchOverlay';
 import { HeaderBar } from './components/HeaderBar';
+import { DEFAULT_GLASSES_FIT, type GlassesFit } from './components/AnchoredAvatar';
 import type { GlassesStyleId } from './components/AvatarGlasses';
 import { HeroStage, type AvatarAccessories } from './components/HeroStage';
 import { MiniAppsModal } from './components/MiniAppsModal';
@@ -93,6 +94,28 @@ export default function App() {
       return defaults;
     }
   });
+  const [glassesFit, setGlassesFit] = useState<GlassesFit>(() => {
+    try {
+      const saved = localStorage.getItem('mk_glasses_fit');
+      if (!saved) return DEFAULT_GLASSES_FIT;
+      const parsed = JSON.parse(saved) as Partial<GlassesFit>;
+      return {
+        x: typeof parsed.x === 'number' && Number.isFinite(parsed.x) ? parsed.x : DEFAULT_GLASSES_FIT.x,
+        y: typeof parsed.y === 'number' && Number.isFinite(parsed.y) ? parsed.y : DEFAULT_GLASSES_FIT.y,
+        scale:
+          typeof parsed.scale === 'number' && Number.isFinite(parsed.scale)
+            ? parsed.scale
+            : DEFAULT_GLASSES_FIT.scale,
+        rotate:
+          typeof parsed.rotate === 'number' && Number.isFinite(parsed.rotate)
+            ? parsed.rotate
+            : DEFAULT_GLASSES_FIT.rotate,
+        biometrics: parsed.biometrics,
+      };
+    } catch {
+      return DEFAULT_GLASSES_FIT;
+    }
+  });
 
   // Modals, drawers, overlays
   const [boomboxOpen, setBoomboxOpen] = useState(false);
@@ -151,6 +174,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('mk_accessories', JSON.stringify(accessories));
   }, [accessories]);
+
+  useEffect(() => {
+    localStorage.setItem('mk_glasses_fit', JSON.stringify(glassesFit));
+  }, [glassesFit]);
 
   useEffect(() => {
     localStorage.setItem('mk_limit', String(dailyLimit));
@@ -534,6 +561,7 @@ export default function App() {
           points={points}
           flightActive={flightActive}
           accessories={accessories}
+          glassesFit={glassesFit}
           onToggleAccessory={handleToggleAccessory}
           onTriggerFlight={handleTriggerFlight}
           onOpenAvatarStudio={() => setAvatarStudioOpen(true)}
@@ -808,6 +836,8 @@ export default function App() {
       <AvatarStudioModal
         open={avatarStudioOpen}
         accessories={accessories}
+        glassesFit={glassesFit}
+        onChangeGlassesFit={setGlassesFit}
         onToggle={handleToggleAccessory}
         onSelectGlasses={handleSelectGlasses}
         onClose={() => setAvatarStudioOpen(false)}
