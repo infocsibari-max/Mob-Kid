@@ -181,6 +181,107 @@ class KidAudioSynth {
       osc.stop(now + 0.12);
     }
   }
+
+  public playMonsterTruck(phase: 'rev' | 'skid' | 'crash'): void {
+    const ctx = this.ensureContext();
+    if (!ctx || !this.masterGain) return;
+    const now = ctx.currentTime;
+
+    if (phase === 'rev') {
+      // Throaty V8 dual-oscillator rev roar
+      [58, 87].forEach((base, i) => {
+        const osc = ctx.createOscillator();
+        const filter = ctx.createBiquadFilter();
+        const g = ctx.createGain();
+        osc.type = i === 0 ? 'sawtooth' : 'square';
+        osc.frequency.setValueAtTime(base, now);
+        osc.frequency.exponentialRampToValueAtTime(base * 2.55, now + 0.24);
+        osc.frequency.exponentialRampToValueAtTime(base * 1.9, now + 0.42);
+        osc.frequency.exponentialRampToValueAtTime(base * 3.1, now + 0.68);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(340, now);
+        filter.frequency.exponentialRampToValueAtTime(1100, now + 0.65);
+        g.gain.setValueAtTime(0.001, now);
+        g.gain.linearRampToValueAtTime(i === 0 ? 0.48 : 0.22, now + 0.06);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.74);
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(this.masterGain!);
+        osc.start(now);
+        osc.stop(now + 0.76);
+      });
+    } else if (phase === 'skid') {
+      // Tire rubber screech (bandpass filtered noise)
+      const len = Math.floor(ctx.sampleRate * 0.48);
+      const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = 6.5;
+      bp.frequency.setValueAtTime(1250, now);
+      bp.frequency.exponentialRampToValueAtTime(2150, now + 0.25);
+      bp.frequency.exponentialRampToValueAtTime(1050, now + 0.46);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.32, now + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+      noise.connect(bp);
+      bp.connect(g);
+      g.connect(this.masterGain);
+      noise.start(now);
+      noise.stop(now + 0.48);
+    } else {
+      // Heavy comic crash boom + punchy noise burst + playful bounce chime
+      const boom = ctx.createOscillator();
+      const boomG = ctx.createGain();
+      boom.type = 'sine';
+      boom.frequency.setValueAtTime(160, now);
+      boom.frequency.exponentialRampToValueAtTime(34, now + 0.34);
+      boomG.gain.setValueAtTime(0.95, now);
+      boomG.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+      boom.connect(boomG);
+      boomG.connect(this.masterGain);
+      boom.start(now);
+      boom.stop(now + 0.38);
+
+      const len = Math.floor(ctx.sampleRate * 0.28);
+      const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      const noise = ctx.createBufferSource();
+      noise.buffer = buffer;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(2200, now);
+      lp.frequency.exponentialRampToValueAtTime(380, now + 0.26);
+      const nG = ctx.createGain();
+      nG.gain.setValueAtTime(0.65, now);
+      nG.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      noise.connect(lp);
+      lp.connect(nG);
+      nG.connect(this.masterGain);
+      noise.start(now);
+      noise.stop(now + 0.28);
+
+      // Playful comic honk/boing accent
+      const boing = ctx.createOscillator();
+      const boingG = ctx.createGain();
+      boing.type = 'triangle';
+      boing.frequency.setValueAtTime(290, now + 0.08);
+      boing.frequency.exponentialRampToValueAtTime(520, now + 0.2);
+      boing.frequency.exponentialRampToValueAtTime(360, now + 0.32);
+      boingG.gain.setValueAtTime(0.001, now + 0.08);
+      boingG.gain.linearRampToValueAtTime(0.32, now + 0.11);
+      boingG.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      boing.connect(boingG);
+      boingG.connect(this.masterGain);
+      boing.start(now + 0.08);
+      boing.stop(now + 0.35);
+    }
+  }
 }
 
 export const audioSynth = new KidAudioSynth();

@@ -1,6 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { MiniAppId } from '../data/launcherData';
 import { audioSynth } from '../utils/audioSynth';
+import {
+  COMIC_STICKER_LIST,
+  ComicStickerSvg,
+  type ComicStickerId,
+} from './ComicStickers';
 
 interface MiniAppsModalProps {
   activeApp: MiniAppId | null;
@@ -56,6 +61,7 @@ export function MiniAppsModal({ activeApp, onClose, onOpenBoombox, onAddPoints }
   });
   const [activeKey, setActiveKey] = useState<string | null>(null);
   const [selectedGif, setSelectedGif] = useState<string>(GIF_STICKERS[0].id);
+  const [selectedComic, setSelectedComic] = useState<ComicStickerId>('boom');
 
   useEffect(() => {
     if (activeApp === 'disegno' && canvasRef.current) {
@@ -247,25 +253,87 @@ export function MiniAppsModal({ activeApp, onClose, onOpenBoombox, onAddPoints }
           )}
 
           {activeApp === 'gif' && (
-            <div className="grid grid-cols-3 gap-2.5">
-              {GIF_STICKERS.map((g) => (
-                <button
-                  key={g.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedGif(g.id);
-                    audioSynth.playChime('sparkle');
-                  }}
-                  className={`engrave-3d-dark rounded-xl bg-tile-slate p-3 flex flex-col items-center gap-2 cursor-pointer transition-transform ${
-                    selectedGif === g.id ? 'ring-2 ring-gold-bright scale-105' : 'hover:bg-tile-slate-hover'
-                  }`}
+            <div className="flex flex-col gap-3">
+              {/* Live selected comic sticker radial preview */}
+              <div className="relative rounded-xl border border-gold-frame/50 bg-gradient-to-b from-slate-canvas-top to-ink-dark h-28 flex items-center justify-center overflow-hidden">
+                <div
+                  key={selectedComic}
+                  className="animate-moby-pop flex items-center justify-center"
                 >
-                  <span className={`material-symbols-outlined text-display-lg ${g.color} ${g.anim}`} aria-hidden="true">
-                    {g.icon}
-                  </span>
-                  <span className="font-label text-[10px] text-ink-light">{g.label}</span>
-                </button>
-              ))}
+                  <ComicStickerSvg
+                    id={selectedComic}
+                    uid="gallery-hero"
+                    className="h-24 w-36 drop-shadow-[0_6px_12px_rgba(0,0,0,0.65)]"
+                  />
+                </div>
+                <span className="absolute top-2 left-2 rounded-full bg-ink-dark/85 border border-gold-frame/50 px-2 py-0.5 font-label text-[9px] text-gold-bright">
+                  Sticker Default
+                </span>
+              </div>
+
+              {/* All 12 isolated comic stickers as default stickers */}
+              <div className="flex flex-col gap-1.5">
+                <span className="font-display text-title-sm text-gold-bright">
+                  Fumetti Default ({COMIC_STICKER_LIST.length})
+                </span>
+                <div className="grid grid-cols-3 gap-2">
+                  {COMIC_STICKER_LIST.map((st) => {
+                    const isSelected = selectedComic === st.id;
+                    return (
+                      <button
+                        key={st.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedComic(st.id);
+                          audioSynth.playChime(st.id === 'boom' || st.id === 'crash' ? 'drum' : 'sparkle');
+                        }}
+                        aria-pressed={isSelected}
+                        className={`engrave-3d-dark rounded-xl bg-tile-slate p-1.5 flex flex-col items-center gap-1 cursor-pointer transition-all ${
+                          isSelected
+                            ? `ring-2 ${st.accentClass} bg-tile-slate-hover scale-[1.03]`
+                            : 'hover:bg-tile-slate-hover'
+                        }`}
+                      >
+                        <ComicStickerSvg
+                          id={st.id}
+                          uid={`grid-${st.id}`}
+                          className="w-full h-12 drop-shadow-[0_2px_4px_rgba(0,0,0,0.55)]"
+                        />
+                        <span className="font-label text-[9px] leading-none text-ink-light">
+                          {st.label}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Animated Icon Badges */}
+              <div className="flex flex-col gap-1.5 border-t border-gold-frame/30 pt-2.5">
+                <span className="font-display text-title-sm text-dark-on-surface">
+                  Icone Animate
+                </span>
+                <div className="grid grid-cols-3 gap-2">
+                  {GIF_STICKERS.map((g) => (
+                    <button
+                      key={g.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedGif(g.id);
+                        audioSynth.playChime('sparkle');
+                      }}
+                      className={`engrave-3d-dark rounded-xl bg-tile-slate p-2.5 flex flex-col items-center gap-1.5 cursor-pointer transition-transform ${
+                        selectedGif === g.id ? 'ring-2 ring-gold-bright scale-105' : 'hover:bg-tile-slate-hover'
+                      }`}
+                    >
+                      <span className={`material-symbols-outlined text-headline-lg ${g.color} ${g.anim}`} aria-hidden="true">
+                        {g.icon}
+                      </span>
+                      <span className="font-label text-[9px] text-ink-light">{g.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
 

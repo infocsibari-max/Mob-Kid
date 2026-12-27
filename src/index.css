@@ -425,6 +425,80 @@
   animation: tasselMicroSway 2.4s ease-in-out infinite;
   transform-origin: 75.5px 28px;
 }
+@keyframes handClickApproach {
+  0% { transform: translate3d(20px, 16px, 0) scale(1) rotate(8deg); opacity: 0.72; }
+  38% { transform: translate3d(0px, 0px, 0) scale(1) rotate(-4deg); opacity: 1; }
+  48% { transform: translate3d(-1px, 2px, 0) scale(0.84) rotate(-6deg); opacity: 1; }
+  58% { transform: translate3d(0px, 0px, 0) scale(1) rotate(-4deg); opacity: 1; }
+  88% { transform: translate3d(18px, 14px, 0) scale(0.98) rotate(6deg); opacity: 0.72; }
+  100% { transform: translate3d(20px, 16px, 0) scale(1) rotate(8deg); opacity: 0.72; }
+}
+@keyframes handTapRipple {
+  0%, 42% { transform: translate(-50%, -50%) scale(0.35); opacity: 0; }
+  48% { transform: translate(-50%, -50%) scale(0.55); opacity: 0.95; }
+  74% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(2.1); opacity: 0; }
+}
+.animate-hand-click {
+  animation: handClickApproach 2.3s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+  transform-origin: 11px 4px;
+}
+.animate-hand-ripple {
+  animation: handTapRipple 2.3s ease-out infinite;
+}
+@keyframes truckIdleRumble {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-0.8px) rotate(-0.6deg); }
+  50% { transform: translateY(0.5px) rotate(0.4deg); }
+  75% { transform: translateY(-0.6px) rotate(-0.3deg); }
+}
+@keyframes exhaustSmokePuff {
+  0% { transform: translate3d(0, 0, 0) scale(0.45); opacity: 0.9; }
+  55% { transform: translate3d(-22px, -14px, 0) scale(1.25); opacity: 0.65; }
+  100% { transform: translate3d(-44px, -24px, 0) scale(1.85); opacity: 0; }
+}
+@keyframes skidReveal {
+  0% { transform: scaleX(0); opacity: 0.95; }
+  75% { transform: scaleX(1); opacity: 0.9; }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+@keyframes comicBurstPop {
+  0% { transform: translate(-50%, -50%) scale(0.25) rotate(-18deg); opacity: 0; }
+  30% { transform: translate(-50%, -50%) scale(1.22) rotate(6deg); opacity: 1; }
+  70% { transform: translate(-50%, -50%) scale(1.04) rotate(-3deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.3) rotate(4deg); opacity: 0; }
+}
+@keyframes truckImpactShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4px, 2px, 0); }
+  40% { transform: translate3d(4px, -2px, 0); }
+  60% { transform: translate3d(-3px, -1px, 0); }
+  80% { transform: translate3d(2px, 1px, 0); }
+}
+.animate-truck-idle {
+  animation: truckIdleRumble 1.1s ease-in-out infinite;
+}
+.animate-exhaust-smoke {
+  animation: exhaustSmokePuff 0.72s ease-out infinite;
+}
+.animate-skid-reveal {
+  transform-origin: left center;
+  animation: skidReveal 0.85s ease-out forwards;
+}
+.animate-comic-burst {
+  animation: comicBurstPop 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.animate-truck-shake {
+  animation: truckImpactShake 0.34s ease-out;
+}
+@keyframes radialRaysBurst {
+  0% { transform: translate(-50%, -50%) scale(0.25) rotate(0deg); opacity: 0.95; }
+  65% { opacity: 0.85; }
+  100% { transform: translate(-50%, -50%) scale(1.75) rotate(28deg); opacity: 0; }
+}
+.animate-radial-rays {
+  animation: radialRaysBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 @keyframes confettiParticle {
   0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
   70% { opacity: 1; }
@@ -625,6 +699,14 @@
   .animate-wind-gust,
   .animate-cap-bob,
   .animate-tassel-sway,
+  .animate-hand-click,
+  .animate-hand-ripple,
+  .animate-truck-idle,
+  .animate-exhaust-smoke,
+  .animate-skid-reveal,
+  .animate-comic-burst,
+  .animate-truck-shake,
+  .animate-radial-rays,
   .animate-arcade-flip-a,
   .animate-arcade-flip-b,
   .animate-arcade-glow,
